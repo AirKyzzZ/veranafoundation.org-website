@@ -28,7 +28,7 @@ export default function AboutPage() {
 
       <section className="reveal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <h2 className="display text-4xl mb-10">Standards, software and token</h2>
+          <h2 className="display text-4xl lg:text-5xl mb-10">Standards, software and token</h2>
           <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
             <div className="ruled">
               <h3>Specifications</h3>
@@ -64,9 +64,9 @@ export default function AboutPage() {
             <div className="ruled">
               <h3>VNA token</h3>
               <p>
-                The Foundation, via the Verana BVI Token Issuer, issues and
-                administers the VNA token, the protocol&rsquo;s native utility
-                token, <strong>which it does not own</strong>.
+                VNA is the protocol&rsquo;s native utility token. The Foundation
+                issues and administers it via the Verana BVI Token Issuer, but{" "}
+                <strong>does not own it</strong>.
               </p>
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function AboutPage() {
 
       <section className="band reveal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-[1fr_1fr_26rem] gap-y-8">
-          <h2 className="display text-4xl max-w-sm">
+          <h2 className="display text-4xl lg:text-5xl max-w-sm">
             What the Foundation does not do
           </h2>
           <ul className="lg:col-span-2 display text-2xl lg:text-3xl leading-snug">

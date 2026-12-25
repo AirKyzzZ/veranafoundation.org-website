@@ -29,15 +29,15 @@ export default function ContactPage() {
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-12 gap-x-8 gap-y-12">
           <div className="md:col-span-8">
-            <h2 className="display text-4xl mb-8">Send a message</h2>
+            <h2 className="display text-4xl lg:text-5xl mb-8">Send a message</h2>
             <ContactForm />
           </div>
           <aside className="md:col-span-4 grid gap-10 content-start">
             <div className="ruled">
-              <h2>Your message</h2>
+              <h2>Confidentiality</h2>
               <p>
-                Submissions are confidential while the Foundation is in formation.
-                Full details in the <Link href="/privacy">Privacy Policy</Link>.
+                Your message is confidential while the Foundation is in formation.
+                Read the <Link href="/privacy">Privacy Policy</Link> for details.
               </p>
             </div>
             <div className="ruled">
@@ -66,9 +66,9 @@ export default function ContactPage() {
       </section>
 
       <section className="border-t border-rule">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-12 gap-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-12 gap-x-8 gap-y-10">
           <div className="md:col-span-4">
-            <h2 className="display text-4xl">Office and legal</h2>
+            <h2 className="display text-4xl lg:text-5xl">Office and legal</h2>
           </div>
           <div className="md:col-span-8">
             <address className="not-italic text-muted leading-relaxed">
@@ -77,7 +77,7 @@ export default function ContactPage() {
               </strong>
               represented by 2060 OÜ, Ahtri tn 12, 10151 Tallinn, Estonia
             </address>
-            <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-4 mt-6 text-sm">
+            <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-4 mt-6 text-sm">
               <div>
                 <dt className="text-sm text-muted">
                   Steward (registry)

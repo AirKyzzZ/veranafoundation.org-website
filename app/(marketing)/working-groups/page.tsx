@@ -112,7 +112,7 @@ export default async function WorkingGroupsPage({
       {showMembershipNotice && (
         <section className="border-b border-rule">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:grid lg:grid-cols-[1fr_1fr_26rem]">
-            <h2 className="display text-2xl">You need to be a member to join</h2>
+            <h2 className="display text-2xl">Working groups are for Foundation members</h2>
             <p className="mt-2 lg:mt-0 lg:col-span-2 text-muted">
               Most groups are open to{" "}
               <strong className="text-ink">Associate</strong> or{" "}
@@ -158,13 +158,13 @@ export default async function WorkingGroupsPage({
 
       <section className="band reveal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <h2 className="display text-4xl mb-10">Three ways to take part</h2>
+          <h2 className="display text-4xl lg:text-5xl mb-10">Three ways to take part</h2>
           <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
             <div className="ruled">
               <h3>Use the open-source software</h3>
               <p>
                 No membership needed. Public repos, issue trackers and releases.
-                Apache 2.0, with AGPL-3.0 for the Verifiable Public Registry.
+                Apache 2.0, except the Verana Ledger, which is AGPL-3.0.
               </p>
               <a href="https://github.com/verana-labs" rel="noopener">
                 github.com/verana-labs ↗
@@ -189,8 +189,8 @@ export default async function WorkingGroupsPage({
             <div className="ruled">
               <h3>Join to contribute</h3>
               <p>
-                Members take part in the groups and submit formal contributions. If
-                you do technical work regularly, join as a{" "}
+                Only members can take part in the groups and submit formal
+                contributions. If you do technical work regularly, join as a{" "}
                 <strong>Contributor Member</strong> (free).
               </p>
               <Link href="/join">Join the Foundation →</Link>

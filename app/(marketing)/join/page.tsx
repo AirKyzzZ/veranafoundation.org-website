@@ -33,9 +33,9 @@ const ROWS: { label: string; assoc: string; contrib: string }[] = [
   {
     label: "Obligations",
     assoc:
-      "Code of Conduct; cooperative posture; respect IP, licensing & confidentiality. Technical contributions optional.",
+      "Follow the Code of Conduct, work cooperatively, and respect IP, licensing and confidentiality. Technical contributions are optional.",
     contrib:
-      "Materially greater: follow coding/schema standards & WG procedures; license all contributions per the IP rules (open-source licenses for code, e.g. Apache 2.0 / MIT / AGPL; CC BY-SA 4.0 plus a W3C Royalty-Free patent commitment for specs; CC0 / CC-BY-4.0 for schemas); disclose essential patents.",
+      "Materially greater than for an Associate. Follow the coding and schema standards and the working group procedures. License all contributions under the IP rules: open-source licenses for code (e.g. Apache 2.0, MIT or AGPL), CC BY-SA 4.0 plus a W3C Royalty-Free patent commitment for specs, and CC0 or CC-BY-4.0 for schemas. Disclose essential patents.",
   },
   // "Annual dues" is built per request from the active fee schedule — see
   // duesRow() in the page component.
@@ -79,14 +79,7 @@ export default async function JoinPage() {
             <strong className="text-ink">
               You must be a member, in either class, to take part in the working
               groups
-            </strong>{" "}
-            that write the specs and maintain the software. You do not need
-            membership to use the public open-source code and specs. The
-            Foundation Membership Agreement governs membership. Neither class
-            gives governance, voting or validator rights, or a path to the{" "}
-            <a href="https://veranacouncil.org" rel="noopener" className="text-purple hover:underline">
-              Verana Council
-            </a>
+            </strong>
             .
           </p>
         </div>
@@ -124,7 +117,7 @@ export default async function JoinPage() {
             </div>
           </div>
 
-          <h2 className="display text-4xl mt-24 mb-8">Compare the two classes</h2>
+          <h2 className="display text-4xl lg:text-5xl mt-24 mb-8">Compare the two classes</h2>
           <table className="compare" role="table">
             <thead role="rowgroup">
               <tr role="row">
@@ -158,19 +151,23 @@ export default async function JoinPage() {
 
       <section className="band">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <h2 className="display text-4xl">How to join</h2>
+          <h2 className="display text-4xl lg:text-5xl">How to join</h2>
           <p className="mt-5 text-lg leading-relaxed max-w-2xl">
             Sign in, then review and sign the Membership Agreement online. You can
             start taking part in the working groups now, while the Foundation is in
             formation. You get full membership rights once the Foundation is
             incorporated and ratifies the agreement.
           </p>
+          <p className="mt-5 text-lg leading-relaxed max-w-2xl">
+            You do not need membership to use the public open-source code and
+            specs.
+          </p>
           <p className="mt-5 text-muted">
             Questions? Use the{" "}
             <Link href="/contact" className="underline underline-offset-4">
               contact form
             </Link>{" "}
-            and choose <em>Membership</em>.
+            and choose one of the two <em>Membership</em> options.
           </p>
         </div>
       </section>

@@ -53,7 +53,7 @@ export default function EcosystemPage() {
       <section className="band reveal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="section-head">
-            <h2 className="display text-4xl lg:text-6xl">Try it yourself</h2>
+            <h2 className="display text-4xl lg:text-5xl">Try it yourself</h2>
             <p>
               The playground is a live demo on the Verana testnet. Demo ecosystems
               issue real credentials, and services prove who they are before you
@@ -100,12 +100,12 @@ export default function EcosystemPage() {
           <div className="ruled">
             <h2>Already in use</h2>
             <p>
-              Independent builders ship on the open protocol, for example
+              Independent builders already use the open protocol. One example is
               2060&rsquo;s{" "}
               <a href="https://hologram.zone" rel="noopener">
                 Hologram
               </a>
-              : evidence that the standards work in production. The Foundation
+              , which shows that the standards work in production. The Foundation
               does not market products.
             </p>
           </div>

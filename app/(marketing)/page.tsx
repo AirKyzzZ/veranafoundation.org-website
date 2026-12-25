@@ -18,7 +18,7 @@ const SPECS = [
   },
   {
     name: "Verifiable Public Registry",
-    desc: "How anyone can publish, and look up, who is allowed to issue or check a credential.",
+    desc: "How to publish, and look up, who is allowed to issue or check a credential.",
     href: "https://verana-labs.github.io/verifiable-trust-vpr-spec/",
     art: "bridge",
   },
@@ -58,7 +58,7 @@ const ROLES = [
   },
   {
     title: "Maintains the open-source code",
-    desc: "Contributors keep the copyright on what they write.",
+    desc: "Contributors keep the copyright on their code.",
   },
   {
     title: "Grows the ecosystem",
@@ -139,8 +139,9 @@ export default async function HomePage() {
           </h1>
           <div className="lg:pt-2">
             <p className="text-lg leading-normal">
-              We are a non-profit. We look after two open standards, the code
-              that runs them and the working groups that write both.
+              We are a non-profit. We look after two open standards and the
+              software that runs them. Our working groups write both the
+              standards and the software.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#specifications" className="btn btn-primary btn-arrow">
@@ -251,7 +252,7 @@ export default async function HomePage() {
             </dl>
           )}
         </div>
-        <Engraving name="raft" className="engraving-strip mt-10" />
+        <Engraving name="forum" className="engraving-strip mt-10" />
       </section>
 
       <section>
@@ -261,24 +262,28 @@ export default async function HomePage() {
               Working groups
             </h2>
             <p>
-              Members write the standards and the code in{" "}
+              This is where members write the standards and the code.{" "}
               <Link
                 href="/working-groups"
                 className="underline underline-offset-4"
               >
-                working groups
+                See all groups
               </Link>
-              .
             </p>
           </div>
           <HomeWorkingGroups />
           {stats && stats.contributors.length > 0 && (
             <div className="mt-14 grid lg:grid-cols-[1fr_1fr_26rem] gap-y-6 items-start">
-              <h3 className="display text-3xl">People who write the code</h3>
+              <h3 className="display text-3xl">People who write the specs and the code</h3>
               <ul className="flex flex-wrap gap-2 lg:col-span-2">
                 {stats.contributors.map((c) => (
                   <li key={c.login}>
-                    <a href={c.html_url} rel="noopener" title={c.login}>
+                    <a
+                      href={c.html_url}
+                      rel="noopener"
+                      title={c.login}
+                      className="avatar-print"
+                    >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={`${c.avatar_url}${
@@ -301,7 +306,7 @@ export default async function HomePage() {
       </section>
 
       <section>
-        <div className={`${WRAP} py-20 lg:py-28`}>
+        <div className={`${WRAP} pb-20 lg:pb-28`}>
           <div className="section-head">
             <h2 className="display text-4xl lg:text-6xl">What the Foundation does</h2>
             <p>
@@ -326,7 +331,7 @@ export default async function HomePage() {
             ))}
           </div>
           <h3 className="display text-3xl mt-20 mb-6">Founding members</h3>
-          <div className="grid sm:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-3 gap-x-8">
             {FOUNDERS.map((f) => (
               <a
                 key={f.name}
@@ -350,7 +355,7 @@ export default async function HomePage() {
             <h2 className="display text-4xl lg:text-6xl">Two ways to join</h2>
             <p>Both classes can take part in the working groups.</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-x-12 gap-y-12">
+          <div className="grid md:grid-cols-2 gap-x-8 gap-y-12">
             <div className="ruled">
               <h3>Associate Member</h3>
               <p className="display text-5xl lg:text-6xl">Dues by size</p>
