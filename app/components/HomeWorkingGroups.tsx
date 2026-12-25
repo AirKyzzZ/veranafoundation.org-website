@@ -65,7 +65,14 @@ export default function HomeWorkingGroups() {
             {wg.requiredClass === "associate" && (
               <span className="badge badge-purple">Associate only</span>
             )}
-            <PersonAvatars people={wg.leads} size={28} max={3} />
+            {wg.leads.length > 0 && (
+              <span className="sr-only">
+                Led by {wg.leads.map((l) => l.name).join(", ")}
+              </span>
+            )}
+            <span aria-hidden="true">
+              <PersonAvatars people={wg.leads} size={28} max={3} />
+            </span>
           </span>
         </Link>
       ))}

@@ -116,7 +116,6 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
         className="card scroll-mt-24"
         style={{
           borderColor: "var(--color-green)",
-          borderLeftWidth: 4,
           background: "color-mix(in srgb, var(--color-green) 8%, var(--color-card))",
         }}
       >
@@ -155,9 +154,8 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
           className="scroll-mt-24"
           style={{
             border: "1px solid #e5484d",
-            borderLeftWidth: 4,
             background: "color-mix(in srgb, #e5484d 10%, var(--color-card))",
-            borderRadius: 10,
+            borderRadius: 4,
             padding: "1rem 1.25rem",
             marginBottom: "1rem",
             display: "flex",

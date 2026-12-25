@@ -406,7 +406,7 @@ export default function SessionEditor({
 
       {result.error && <p className="text-sm text-red-600 mt-4">{result.error}</p>}
       {result.ok && !pending && (
-        <p className="text-sm mt-4" style={{ color: "var(--color-green)" }}>
+        <p className="text-sm mt-4 text-green-dark">
           {result.message ?? (result.action === "publish" ? "Published." : "Draft saved.")}
         </p>
       )}

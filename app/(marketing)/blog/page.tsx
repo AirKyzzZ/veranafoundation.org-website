@@ -62,7 +62,7 @@ export default async function BlogPage() {
                         loading={i === 0 ? undefined : "lazy"}
                       />
                     ) : (
-                      <video src={p.media.url} preload="metadata" muted playsInline />
+                      <video src={`${p.media.url}#t=0.1`} preload="metadata" muted playsInline aria-hidden="true" />
                     )}
                   </div>
                 )}

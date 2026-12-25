@@ -111,9 +111,13 @@ export default function CountrySelect({
             setActive(0);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
           onClick={() => setOpen(true)}
-          onBlur={() => setOpen(false)}
+          onBlur={() => {
+            setOpen(false);
+            const typed = query.trim().toLowerCase();
+            const exact = COUNTRIES.find((c) => c.name.toLowerCase() === typed);
+            if (!code && exact) select(exact);
+          }}
           onKeyDown={onKeyDown}
           className="field w-full"
           // Inline style: .form-field input's padding outranks a pl-* utility,
@@ -127,6 +131,8 @@ export default function CountrySelect({
           ref={listRef}
           id={listId}
           role="listbox"
+          tabIndex={-1}
+          onMouseDown={(e) => e.preventDefault()}
           className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded border border-rule bg-elevated py-1 text-sm shadow-lg"
         >
           {matches.length === 0 ? (
@@ -139,7 +145,6 @@ export default function CountrySelect({
                 role="option"
                 aria-selected={c.code === code}
                 onMouseEnter={() => setActive(i)}
-                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => select(c)}
                 className={`flex cursor-pointer items-center gap-2 px-3 py-1.5 ${
                   i === active ? "bg-rule/40" : ""

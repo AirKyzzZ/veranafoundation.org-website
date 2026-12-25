@@ -45,6 +45,7 @@ export default function UserMenu({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function onDocClick(e: MouseEvent) {
@@ -59,10 +60,13 @@ export default function UserMenu({
       className="relative"
       ref={ref}
       onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
+        if (e.key !== "Escape" || !open) return;
+        setOpen(false);
+        buttonRef.current?.focus();
       }}
     >
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
