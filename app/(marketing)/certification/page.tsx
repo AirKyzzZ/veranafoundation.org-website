@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getProgram, getCertificators, CERT_REPO_URL } from "@/app/lib/certification";
 import { TrackRow } from "@/app/components/CertificationCards";
+import ArrowIcon from "@/app/components/ArrowIcon";
 import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ const STEPS = [
   },
   {
     title: "Go deeper with a certificator",
-    text: "Level 2 adds a proctored exam and a practical lab or case study, graded by an Authorized Certificator. Workshops are optional and offered by certificators.",
+    text: "Level 2 adds a proctored exam, and a practical lab or case study that an Authorized Certificator grades. Workshops are optional and offered by certificators.",
   },
   {
     title: "Receive a verifiable credential",
@@ -62,11 +63,13 @@ export default async function CertificationPage() {
             </p>
           ) : null}
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link href="#tracks" className="btn btn-primary">
+            <Link href="#tracks" className="btn btn-primary btn-arrow">
               Explore the tracks
+              <ArrowIcon to="below" />
             </Link>
-            <Link href="/certification/certificators" className="btn btn-secondary">
+            <Link href="/certification/certificators" className="btn btn-secondary btn-arrow">
               Find a certificator
+              <ArrowIcon />
             </Link>
           </div>
         </div>
@@ -88,7 +91,7 @@ export default async function CertificationPage() {
         <>
           <section className="reveal">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-              <h2 className="display text-4xl mb-10">Three levels, one curriculum</h2>
+              <h2 className="display text-4xl lg:text-5xl mb-10">Three levels, one curriculum</h2>
               <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
                 {program.levels.map((l) => (
                   <div key={l.level} className="ruled">
@@ -105,9 +108,9 @@ export default async function CertificationPage() {
           </section>
 
           <section id="tracks" className="band reveal">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-10">
               <div className="section-head">
-                <h2 className="display text-4xl lg:text-6xl">Choose a track</h2>
+                <h2 className="display text-4xl lg:text-5xl">Choose a track</h2>
                 <p>
                   Every track shares three core modules: Verifiable Trust fundamentals, the Verana
                   Public Registry and the playground practicum.
@@ -129,12 +132,24 @@ export default async function CertificationPage() {
                 </>
               ) : null}
             </div>
+            <picture>
+              <source
+                media="(max-width: 40rem)"
+                srcSet="/assets/img/engraving/raft-small.avif"
+              />
+              <img
+                src="/assets/img/engraving/raft.avif"
+                alt=""
+                loading="lazy"
+                className="engraving-strip"
+              />
+            </picture>
           </section>
 
           <section className="reveal">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-4">
               <div className="section-head">
-                <h2 className="display text-4xl">Three designations for organizations</h2>
+                <h2 className="display text-4xl lg:text-5xl">Three designations for organizations</h2>
                 <p className="text-muted">
                   An organization is certified through an Authorized Certificator, based on its
                   certified staff and on evidence of real work. Every designation requires at least a
@@ -143,7 +158,7 @@ export default async function CertificationPage() {
               </div>
               <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
                 {program.designations.map((d) => (
-                  <div key={d.slug} className="ruled">
+                  <div key={d.slug} className="ruled ruled-rows">
                     <h3>{d.name}</h3>
                     <p>{d.for}</p>
                     <h4>Certified staff</h4>
@@ -173,12 +188,14 @@ export default async function CertificationPage() {
 
       <section className="reveal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <h2 className="display text-4xl mb-10">How it works</h2>
-          <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+          <h2 className="display text-4xl lg:text-5xl mb-10">How it works</h2>
+          <ol>
             {STEPS.map((s, i) => (
-              <li key={s.title} className="ruled">
-                <p className="display text-4xl text-purple">{i + 1}</p>
-                <h3>{s.title}</h3>
+              <li key={s.title} className="step-row">
+                <span className="display text-4xl text-purple" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3 className="display text-2xl">{s.title}</h3>
                 <p>{s.text}</p>
               </li>
             ))}

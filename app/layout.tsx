@@ -27,6 +27,22 @@ const sourceSerif = localFont({
   display: "swap",
 });
 
+const sourceSerifExt = localFont({
+  src: "./fonts/source-serif-4-ext.woff2",
+  weight: "400",
+  variable: "--font-source-serif-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+100-12B, U+12E-130, U+134-151, U+154-165, U+168-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1F8-1F9, U+218-21B, U+237, U+251, U+259, U+261, U+2B0, U+2B2-2B3, U+2B7-2B8, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D9C, U+1DA0, U+1DBB, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E36-1E3B, U+1E3E-1E3F, U+1E42-1E49, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF, U+2113",
+    },
+  ],
+});
+
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -113,7 +129,7 @@ export default function RootLayout({
       // hydrates, so the attribute intentionally differs from the server HTML.
       // Scope hydration-mismatch suppression to this element only.
       suppressHydrationWarning
-      className={`${inter.variable} ${sourceSerif.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${sourceSerif.variable} ${sourceSerifExt.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -18,7 +18,7 @@
   --color-elevated: #ffffff;
 
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-source-serif), "Source Serif 4", Georgia, serif;
+  --font-display: var(--font-source-serif-ext), var(--font-source-serif), "Source Serif 4", Georgia, serif;
   --container-7xl: 86rem;
   --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace,
     monospace;
@@ -361,28 +361,6 @@ body {
   color: var(--color-ink);
 }
 
-/* Repo / software card — GitHub-flavored, with a mono header ------- */
-.repo-card {
-  background: var(--color-card);
-  border: 1px solid var(--color-rule);
-  border-radius: 4px;
-  padding: 1.25rem 1.5rem;
-  transition: border-color 120ms ease, transform 120ms ease;
-}
-.repo-card:hover {
-  border-color: var(--color-purple);
-  transform: translateY(-2px);
-}
-.repo-card .repo-name {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--color-ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 /* Working-group tile --------------------------------------------- */
 .wg-tile {
   background: var(--color-card);
@@ -394,6 +372,7 @@ body {
 /* Badge / pill --------------------------------------------------- */
 .badge {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.8125rem;
@@ -415,7 +394,7 @@ body {
 }
 /* Status tones — amber (pending / past due) and red (suspended / expired). */
 .badge-amber {
-  color: #b45309;
+  color: #92400e;
   border-color: color-mix(in srgb, #f59e0b 45%, transparent);
   background: color-mix(in srgb, #f59e0b 14%, transparent);
 }
@@ -429,6 +408,12 @@ body {
 }
 [data-theme="dark"] .badge-red {
   color: #f87171;
+}
+.band .badge-amber {
+  color: #fcd34d;
+}
+.band .badge-red {
+  color: #fecaca;
 }
 
 /* Logo tile — placeholder slots for member / founder logos -------- */
@@ -461,14 +446,16 @@ body {
   justify-content: center;
   min-height: 6rem;
   padding: 1.5rem 2rem;
+  margin-top: -1px;
+  border-block: 1px solid var(--color-rule);
+  transition: border-color 120ms ease;
+}
+[data-theme="dark"] .logo-wall-item {
   background: #ffffff;
-  border: 1px solid var(--color-rule);
-  border-radius: 4px;
-  transition: border-color 120ms ease, transform 120ms ease;
+  color: #1b0836;
 }
 .logo-wall-item:hover {
   border-color: var(--color-purple);
-  transform: translateY(-2px);
 }
 .logo-wall-item img {
   max-height: 2.25rem;
@@ -488,6 +475,19 @@ body {
   background: var(--color-rule);
 }
 
+.avatar-print {
+  display: block;
+  border-radius: 999px;
+  background: #4b16c9;
+  isolation: isolate;
+}
+.avatar-print img {
+  border: 0;
+  background: none;
+  filter: grayscale(1);
+  mix-blend-mode: screen;
+}
+
 /* Stat / metric tile --------------------------------------------- */
 .stat {
   font-family: var(--font-display);
@@ -495,12 +495,6 @@ body {
   font-weight: 400;
   line-height: 1;
   color: var(--color-ink);
-}
-.stat-tile {
-  background: var(--color-card);
-  border: 1px solid var(--color-rule);
-  border-radius: 4px;
-  padding: 1.25rem 1.5rem;
 }
 .stat-label {
   font-size: 0.9375rem;
@@ -546,6 +540,15 @@ body {
 .field:focus {
   outline: 2px solid var(--color-purple);
   outline-offset: 2px;
+}
+.field:is(select),
+.form-field select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238a63f5' stroke-width='1.75'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  background-size: 0.75rem;
 }
 .form-field .hint {
   font-size: 0.8125rem;
@@ -629,8 +632,7 @@ select:focus-visible {
     transform: none;
     transition: none;
   }
-  .btn:hover,
-  .repo-card:hover {
+  .btn:hover {
     transform: none;
   }
 }
@@ -856,6 +858,9 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
 }
+.software-row-end > svg:only-child {
+  margin-left: auto;
+}
 .software-row svg {
   width: 1.125rem;
 }
@@ -930,6 +935,49 @@ select:focus-visible {
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-purple);
 }
+.line-row,
+.step-row {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-rule);
+}
+.line-rows > :last-child,
+.step-row:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+.step-row {
+  display: grid;
+  grid-template-columns: 5rem calc(34.15% - 5rem) 1fr;
+  align-items: baseline;
+}
+.step-row > p {
+  max-width: 60ch;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.login > picture {
+  align-self: stretch;
+  position: relative;
+  min-height: 44rem;
+}
+.login img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 48.01rem) {
+  .ruled-rows {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0.75rem;
+  }
+}
 .ruled > h2,
 .ruled > h3 {
   font-family: var(--font-display);
@@ -963,6 +1011,7 @@ main p a:not(.btn, .tag),
 
 .compare {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   line-height: 1.6;
 }
@@ -973,8 +1022,8 @@ main p a:not(.btn, .tag),
   text-align: left;
   vertical-align: top;
 }
-.compare tbody th {
-  width: 16%;
+.compare thead > tr > :not(:last-child) {
+  width: 34.15%;
 }
 .compare td {
   color: var(--color-muted);
@@ -1091,6 +1140,10 @@ fieldset > legend {
 .card > .badge {
   align-self: flex-start;
 }
+.page-head h1 {
+  font-size: clamp(2.5rem, 1.7rem + 3vw, 3.75rem);
+  line-height: 1.05;
+}
 .page-head .accent-line {
   display: none;
 }
@@ -1143,6 +1196,16 @@ fieldset > legend {
   .group-row > * {
     padding-right: 0;
   }
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .login > picture {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 25 / 11;
+    max-height: 14rem;
+    width: 100%;
+  }
   .page-head {
     display: flex;
     flex-direction: column;
@@ -1162,7 +1225,20 @@ fieldset > legend {
   }
 }
 
+@media (min-width: 64.01rem) and (max-width: 71rem) {
+  .home-hero-art img {
+    top: 4rem;
+  }
+}
+
 @media (max-width: 48rem) {
+  .step-row {
+    grid-template-columns: 3rem 1fr;
+    row-gap: 0.5rem;
+  }
+  .step-row > p {
+    grid-column: 2;
+  }
   .group-row > p {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -1186,7 +1262,11 @@ fieldset > legend {
     width: 100%;
   }
   .compare thead {
+    display: block;
     position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
     clip-path: inset(50%);
   }
   .compare tr {
