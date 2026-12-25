@@ -210,11 +210,11 @@ export default async function WorkingGroupPage({
                           <span className="badge badge-green ml-3 no-underline">In progress</span>
                         )}
                         {o.cancelled && (
-                          <span className="no-underline"> — cancelled{o.note ? ` (${o.note})` : ""}</span>
+                          <span className="no-underline">, cancelled{o.note ? ` (${o.note})` : ""}</span>
                         )}
                         {o.movedTo && (
                           <span className="no-underline">
-                            {" "}— moved to <LocalTime iso={o.movedTo.toISOString()} format="long" />
+                            , moved to <LocalTime iso={o.movedTo.toISOString()} format="long" />
                             {o.note ? ` (${o.note})` : ""}
                           </span>
                         )}
@@ -242,7 +242,7 @@ export default async function WorkingGroupPage({
             </>
           ) : (
             <p className="mt-3 text-muted">
-              No meeting schedule yet{lead ? " — set one below." : "."}
+              No meeting schedule yet{lead ? ". Set one below." : "."}
             </p>
           )}
 

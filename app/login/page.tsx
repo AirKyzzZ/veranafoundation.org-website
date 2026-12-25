@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import LoginForm from "./LoginForm";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = {
+  title: "Sign in",
+  description: "Sign in to your Verana Foundation account with Google, GitHub or an email code.",
+};
 
 export default async function LoginPage({
   searchParams,

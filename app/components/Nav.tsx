@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signOut } from "next-auth/react";
 import UserMenu, { type MeUser, type MeAction } from "@/app/components/UserMenu";
 
@@ -21,6 +21,7 @@ const THEME_KEY = "vf-theme";
 export default function Nav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [me, setMe] = useState<Me | undefined>(undefined);
 
@@ -39,6 +40,17 @@ export default function Nav() {
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
@@ -190,12 +202,13 @@ export default function Nav() {
                 </svg>
               </button>
               <button
+                ref={menuButtonRef}
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 className="p-2 -mr-2 text-ink"
-                aria-label="Open menu"
+                aria-label="Menu"
               >
                 <svg
                   width="24"
@@ -213,11 +226,19 @@ export default function Nav() {
           </div>
 
           {menuOpen && (
-            <div
+            <nav
               id="mobile-menu"
-              className="lg:hidden pb-4 flex flex-col items-start"
+              aria-label="Primary"
+              className="lg:hidden pb-4 flex flex-col items-start max-h-[calc(100dvh-4rem)] overflow-y-auto"
             >
-              {NAV_LINKS.map((link) => (
+              <Link
+                href="/#specifications"
+                className="block w-full py-2 nav-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                Standards
+              </Link>
+              {[...NAV_LINKS, { href: "/contact", label: "Contact" }].map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -263,7 +284,7 @@ export default function Nav() {
                   Sign in
                 </Link>
               )}
-            </div>
+            </nav>
           )}
         </div>
       </header>
