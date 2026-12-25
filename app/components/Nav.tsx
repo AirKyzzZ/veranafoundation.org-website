@@ -70,11 +70,11 @@ export default function Nav() {
                 aria-hidden="true"
               >
                 <path
-                  fill="#763EF0"
+                  fill="currentColor"
                   d="M26.9932 51.6972L5.805 11.0977L2.91263 16.2161L0 10.6048L5.98725 0L26.9932 40.2483L47.9993 0L54 10.6217L51.0773 16.2161L48.1849 11.0977L26.9932 51.6972Z"
                 />
                 <path
-                  fill="#1FB57A"
+                  fill="currentColor"
                   d="M13.696 0L26.9935 25.4637L39.9367 0H13.696Z"
                 />
               </svg>
@@ -84,7 +84,7 @@ export default function Nav() {
             </Link>
 
             <nav
-              className="hidden md:flex items-center gap-8"
+              className="hidden lg:flex items-center gap-8"
               aria-label="Primary"
             >
               {NAV_LINKS.map((link) => (
@@ -99,7 +99,7 @@ export default function Nav() {
               ))}
             </nav>
 
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3">
               {me === undefined ? null : me.user ? (
                 <UserMenu user={me.user} actions={me.actions} />
               ) : (
@@ -151,7 +151,7 @@ export default function Nav() {
               </button>
             </div>
 
-            <div className="flex items-center gap-1 md:hidden">
+            <div className="flex items-center gap-1 lg:hidden">
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -215,7 +215,7 @@ export default function Nav() {
           {menuOpen && (
             <div
               id="mobile-menu"
-              className="md:hidden pb-4 flex flex-col items-start"
+              className="lg:hidden pb-4 flex flex-col items-start"
             >
               {NAV_LINKS.map((link) => (
                 <Link

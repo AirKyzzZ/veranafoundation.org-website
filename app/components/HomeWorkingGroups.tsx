@@ -30,45 +30,44 @@ export default function HomeWorkingGroups() {
       .catch(() => setGroups([]));
   }, []);
 
-  if (groups !== null && groups.length === 0) {
+  if (groups?.length === 0) {
     return (
       <p className="text-sm text-muted">Working groups will be announced soon.</p>
     );
   }
 
+  if (groups === null) {
+    return (
+      <div className="group-grid" aria-busy="true" aria-label="Loading working groups">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className="group-cell group-cell-loading" />
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-3">
-      {(groups ?? []).map((wg) => (
+    <div className="group-grid">
+      {groups.map((wg) => (
         <Link
           key={wg.id}
           href={`/working-groups/${wg.slug}`}
-          className="wg-tile block hover:no-underline"
+          className="group-cell"
         >
-          <div className="flex items-center justify-between gap-3">
-            <p className="font-medium text-ink">{wg.name}</p>
-            <span className="flex flex-wrap items-center justify-end gap-2 flex-shrink-0">
-              {wg.visibility === "private" && <span className="badge badge-amber">Private</span>}
-              <WgScopeBadges region={wg.region} language={wg.language} />
-              <span
-                className={`badge ${
-                  wg.requiredClass === "associate" ? "badge-purple" : ""
-                }`}
-              >
-                {wg.requiredClass === "associate"
-                  ? "Associate only"
-                  : "Associate or Contributor"}
-              </span>
-            </span>
+          <h3 className="display text-2xl">{wg.name}</h3>
+          {wg.description && wg.description !== wg.name && (
+            <p className="text-muted line-clamp-3">{wg.description}</p>
+          )}
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-sm text-muted">
+            <PersonAvatars people={wg.leads} size={24} max={5} />
+            {wg.visibility === "private" && (
+              <span className="badge badge-amber">Private</span>
+            )}
+            <WgScopeBadges region={wg.region} language={wg.language} />
+            {wg.requiredClass === "associate" && (
+              <span className="badge badge-purple">Associate only</span>
+            )}
           </div>
-          {wg.description && (
-            <p className="text-sm text-muted mt-1">{wg.description}</p>
-          )}
-          {wg.leads.length > 0 && (
-            <p className="flex items-center gap-2 text-sm text-muted mt-2">
-              <PersonAvatars people={wg.leads} size={22} max={5} />
-              Led by {wg.leads.map((l) => l.name).join(", ")}
-            </p>
-          )}
         </Link>
       ))}
     </div>

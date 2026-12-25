@@ -68,7 +68,7 @@ export default function UserMenu({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.image} alt="" className="h-8 w-8 object-cover" />
         ) : (
-          <span className="grid h-8 w-8 place-items-center bg-purple text-white text-xs font-semibold">
+          <span className="grid h-8 w-8 place-items-center bg-purple text-on-purple text-xs font-semibold">
             {avatarLabel(user.name, user.email)}
           </span>
         )}

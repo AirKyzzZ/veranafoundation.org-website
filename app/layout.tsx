@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
@@ -19,10 +19,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
+  axes: ["opsz"],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
@@ -31,6 +31,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   variable: "--font-ibm-plex-mono",
   display: "swap",
+  preload: false,
 });
 
 const HOME_TITLE =
@@ -80,12 +81,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Browser UI tinting — matches the manifest theme_color (Verana purple), per
-// light/dark scheme.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#763ef0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0d11" },
+    { media: "(prefers-color-scheme: light)", color: "#4b16c9" },
+    { media: "(prefers-color-scheme: dark)", color: "#4b16c9" },
   ],
 };
 
@@ -113,7 +112,7 @@ export default function RootLayout({
       // hydrates, so the attribute intentionally differs from the server HTML.
       // Scope hydration-mismatch suppression to this element only.
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${sourceSerif.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
