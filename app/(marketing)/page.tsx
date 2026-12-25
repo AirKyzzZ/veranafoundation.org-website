@@ -12,15 +12,15 @@ const WRAP = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8";
 const SPECS = [
   {
     name: "Verifiable Trust",
-    desc: "How a person, a service or an AI agent proves who it is before anything else happens.",
+    desc: "How a person, a service or an AI agent proves who it is.",
     href: "https://verana-labs.github.io/verifiable-trust-spec/",
-    art: `${ART}/hull.avif`,
+    art: "hull",
   },
   {
     name: "Verifiable Public Registry",
     desc: "How anyone can publish, and look up, who is allowed to issue or check a credential.",
     href: "https://verana-labs.github.io/verifiable-trust-vpr-spec/",
-    art: `${ART}/bridge.avif`,
+    art: "bridge",
   },
 ];
 
@@ -54,10 +54,10 @@ const SOFTWARE = [
 const ROLES = [
   {
     title: "Owns the specifications",
-    desc: "Both standards are written in the open and hosted here.",
+    desc: "Both are published under an open license.",
   },
   {
-    title: "Stewards the open source",
+    title: "Maintains the open-source code",
     desc: "Contributors keep the copyright on what they write.",
   },
   {
@@ -83,6 +83,25 @@ const FOUNDERS = [
     logo: "/assets/img/logo_oidentity.svg",
   },
 ];
+
+type EngravingProps = { name: string; className?: string };
+
+function Engraving({ name, className }: EngravingProps) {
+  return (
+    <picture>
+      <source
+        media="(max-width: 40rem)"
+        srcSet={`${ART}/${name}-small.avif`}
+      />
+      <img
+        src={`${ART}/${name}.avif`}
+        alt=""
+        loading="lazy"
+        className={className}
+      />
+    </picture>
+  );
+}
 
 export default async function HomePage() {
   const stats = await getOrgStats();
@@ -120,13 +139,13 @@ export default async function HomePage() {
           </h1>
           <div className="lg:pt-2">
             <p className="text-lg leading-normal">
-              Two open standards, the code that runs them and the groups that
-              write both.
+              We are a non-profit. We look after two open standards, the code
+              that runs them and the working groups that write both.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#specifications" className="btn btn-primary btn-arrow">
                 Read the standards
-                <ArrowIcon />
+                <ArrowIcon to="below" />
               </a>
               <Link href="/join" className="btn btn-secondary btn-arrow">
                 Join
@@ -143,9 +162,9 @@ export default async function HomePage() {
             <h2 className="display text-4xl lg:text-6xl">
               Two standards, written in the open
             </h2>
-            <p>Anyone can read them, build on them and check against them.</p>
+            <p>Anyone can read them and build on them.</p>
           </div>
-          <div className="grid lg:grid-cols-[1.32fr_1fr] gap-5 reveal">
+          <div className="grid lg:grid-cols-[7fr_5fr] gap-5 reveal">
             {SPECS.map((s) => (
               <a
                 key={s.name}
@@ -153,8 +172,7 @@ export default async function HomePage() {
                 rel="noopener"
                 className="standard-card"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.art} alt="" loading="lazy" />
+                <Engraving name={s.art} />
                 <span className="standard-card-licence">
                   Version 4, CC BY-SA 4.0
                 </span>
@@ -163,7 +181,7 @@ export default async function HomePage() {
                   <div className="mt-3 flex items-end justify-between gap-6">
                     <p className="max-w-md">{s.desc}</p>
                     <span className="btn btn-primary btn-arrow btn-arrow-only">
-                      <ArrowIcon />
+                      <ArrowIcon to="outside" />
                     </span>
                   </div>
                 </div>
@@ -177,10 +195,10 @@ export default async function HomePage() {
         <div className={`${WRAP} pt-20 lg:pt-28`}>
           <div className="section-head">
             <h2 className="display text-4xl lg:text-6xl">
-              The code that carries them
+              The software
             </h2>
             <p>
-              Four projects hold the rest up.{" "}
+              Four main projects.{" "}
               <a
                 href="https://github.com/verana-labs"
                 rel="noopener"
@@ -200,27 +218,29 @@ export default async function HomePage() {
               >
                 <h3 className="display text-2xl">{s.name}</h3>
                 <p>{s.desc}</p>
-                <span className="text-right">{s.license}</span>
-                <ArrowIcon />
+                <span className="software-row-end">
+                  {s.license}
+                  <ArrowIcon to="outside" />
+                </span>
               </a>
             ))}
           </div>
           {stats && (
             <dl className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-8">
-              <div className="flex flex-col-reverse">
+              <div className="flex flex-col-reverse justify-end">
                 <dt className="stat-label">public repositories</dt>
                 <dd className="stat">{stats.repoCount}</dd>
               </div>
-              <div className="flex flex-col-reverse">
+              <div className="flex flex-col-reverse justify-end">
                 <dt className="stat-label">stars</dt>
                 <dd className="stat">{formatCount(stats.stars)}</dd>
               </div>
-              <div className="flex flex-col-reverse">
+              <div className="flex flex-col-reverse justify-end">
                 <dt className="stat-label">forks</dt>
                 <dd className="stat">{formatCount(stats.forks)}</dd>
               </div>
               {lastActivity && (
-                <div className="flex flex-col-reverse">
+                <div className="flex flex-col-reverse justify-end">
                   <dt className="stat-label">
                     last commit
                     {stats.lastActivityRepo ? `, ${stats.lastActivityRepo}` : ""}
@@ -231,20 +251,14 @@ export default async function HomePage() {
             </dl>
           )}
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`${ART}/raft.avif`}
-          alt=""
-          loading="lazy"
-          className="engraving-strip engraving-strip-fade mt-10"
-        />
+        <Engraving name="raft" className="engraving-strip mt-10" />
       </section>
 
       <section>
         <div className={`${WRAP} py-20 lg:py-28`}>
           <div className="section-head">
             <h2 className="display text-4xl lg:text-6xl">
-              Many crews, one river
+              Working groups
             </h2>
             <p>
               Members write the standards and the code in{" "}
@@ -259,9 +273,9 @@ export default async function HomePage() {
           </div>
           <HomeWorkingGroups />
           {stats && stats.contributors.length > 0 && (
-            <div className="mt-14 grid lg:grid-cols-[1fr_2fr] gap-6 items-start">
+            <div className="mt-14 grid lg:grid-cols-[1fr_1fr_26rem] gap-y-6 items-start">
               <h3 className="display text-3xl">People who write the code</h3>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-2 lg:col-span-2">
                 {stats.contributors.map((c) => (
                   <li key={c.login}>
                     <a href={c.html_url} rel="noopener" title={c.login}>
@@ -284,19 +298,12 @@ export default async function HomePage() {
             </div>
           )}
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`${ART}/boats.avif`}
-          alt=""
-          loading="lazy"
-          className="engraving-strip"
-        />
       </section>
 
       <section>
         <div className={`${WRAP} py-20 lg:py-28`}>
           <div className="section-head">
-            <h2 className="display text-4xl lg:text-6xl">What we look after</h2>
+            <h2 className="display text-4xl lg:text-6xl">What the Foundation does</h2>
             <p>
               The{" "}
               <a
@@ -312,9 +319,9 @@ export default async function HomePage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 reveal">
             {ROLES.map((r) => (
-              <div key={r.title} className="border-t border-purple pt-5">
-                <h3 className="display text-2xl">{r.title}</h3>
-                <p className="mt-3 text-muted">{r.desc}</p>
+              <div key={r.title} className="ruled">
+                <h3>{r.title}</h3>
+                <p>{r.desc}</p>
               </div>
             ))}
           </div>
@@ -343,19 +350,21 @@ export default async function HomePage() {
             <h2 className="display text-4xl lg:text-6xl">Two ways to join</h2>
             <p>Both classes can take part in the working groups.</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
-            <div className="border-t border-rule pt-5">
-              <h3 className="display text-3xl">Associate Member</h3>
-              <p className="mt-3 max-w-md">
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-12">
+            <div className="ruled">
+              <h3>Associate Member</h3>
+              <p className="display text-5xl lg:text-6xl">Dues by size</p>
+              <p>
                 For organizations that back the mission with strategy, advice,
-                research and ecosystem work. Dues depend on size.
+                research and ecosystem work.
               </p>
             </div>
-            <div className="border-t border-rule pt-5">
-              <h3 className="display text-3xl">Contributor Member</h3>
-              <p className="mt-3 max-w-md">
-                For organizations that do technical work on the software, the
-                specifications and the schemas. Free.
+            <div className="ruled">
+              <h3>Contributor Member</h3>
+              <p className="display text-5xl lg:text-6xl">Free</p>
+              <p>
+                For organizations and individuals who do technical work on the
+                software, the specifications and the schemas.
               </p>
             </div>
           </div>

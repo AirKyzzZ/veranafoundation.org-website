@@ -1,12 +1,20 @@
-type PageHeadArtProps = { name: "hull" | "bridge" | "raft" | "boats" };
+type PageHeadArtProps = {
+  name:
+    | "about"
+    | "certification"
+    | "contact"
+    | "ecosystem"
+    | "join"
+    | "members"
+    | "working-groups";
+};
 
 export default function PageHeadArt({ name }: PageHeadArtProps) {
+  const src = `/assets/img/engraving/head-${name}`;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/assets/img/engraving/${name}.avif`}
-      alt=""
-      className="page-head-art"
-    />
+    <picture>
+      <source media="(max-width: 64rem)" srcSet={`${src}-small.avif`} />
+      <img src={`${src}.avif`} alt="" fetchPriority="high" className="page-head-art" />
+    </picture>
   );
 }

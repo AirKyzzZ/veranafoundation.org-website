@@ -38,28 +38,26 @@ export default function HomeWorkingGroups() {
 
   if (groups === null) {
     return (
-      <div className="group-grid" aria-busy="true" aria-label="Loading working groups">
+      <div className="group-index" aria-busy="true" aria-label="Loading working groups">
         {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="group-cell group-cell-loading" />
+          <div key={i} className="group-index-row group-index-loading" />
         ))}
       </div>
     );
   }
 
   return (
-    <div className="group-grid">
+    <div className="group-index">
       {groups.map((wg) => (
         <Link
           key={wg.id}
           href={`/working-groups/${wg.slug}`}
-          className="group-cell"
+          className="group-index-row"
         >
-          <h3 className="display text-2xl">{wg.name}</h3>
-          {wg.description && wg.description !== wg.name && (
-            <p className="text-muted line-clamp-3">{wg.description}</p>
-          )}
-          <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-sm text-muted">
-            <PersonAvatars people={wg.leads} size={24} max={5} />
+          <h3 className="display text-2xl lg:text-[1.75rem] leading-tight">
+            {wg.name}
+          </h3>
+          <span className="flex flex-wrap items-center justify-end gap-2">
             {wg.visibility === "private" && (
               <span className="badge badge-amber">Private</span>
             )}
@@ -67,7 +65,8 @@ export default function HomeWorkingGroups() {
             {wg.requiredClass === "associate" && (
               <span className="badge badge-purple">Associate only</span>
             )}
-          </div>
+            <PersonAvatars people={wg.leads} size={28} max={3} />
+          </span>
         </Link>
       ))}
     </div>

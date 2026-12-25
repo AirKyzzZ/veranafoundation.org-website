@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
@@ -19,9 +20,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  axes: ["opsz"],
+const sourceSerif = localFont({
+  src: "./fonts/source-serif-4.woff2",
+  weight: "400",
   variable: "--font-source-serif",
   display: "swap",
 });
@@ -120,8 +121,13 @@ export default function RootLayout({
       </head>
       <body className="bg-surface text-ink">
         <Analytics />
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Nav />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

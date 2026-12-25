@@ -36,6 +36,24 @@ export default function Footer() {
     <>
       <footer className="site-footer">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <Link
+            href="/"
+            className="wordmark mb-14 inline-flex items-center gap-4"
+          >
+            <svg viewBox="0 0 54 52" className="w-9 sm:w-12" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M26.9932 51.6972L5.805 11.0977L2.91263 16.2161L0 10.6048L5.98725 0L26.9932 40.2483L47.9993 0L54 10.6217L51.0773 16.2161L48.1849 11.0977L26.9932 51.6972Z"
+              />
+              <path
+                fill="currentColor"
+                d="M13.696 0L26.9935 25.4637L39.9367 0H13.696Z"
+              />
+            </svg>
+            <span>
+              Verana<span className="dot">Foundation</span>
+            </span>
+          </Link>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
             <div>
               <h3>Foundation</h3>
@@ -133,9 +151,6 @@ export default function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-6">
               <ul className="flex flex-wrap gap-4">
-                <li>
-                  <Link href="/members">Members</Link>
-                </li>
                 <li>
                   <Link href="/privacy">Privacy</Link>
                 </li>
