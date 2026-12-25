@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatEur } from "@/app/lib/dues";
 import { activeTiers } from "@/app/lib/fees";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Join",
@@ -17,9 +18,9 @@ const ROWS: { label: string; assoc: string; contrib: string }[] = [
   {
     label: "Who it's for",
     assoc:
-      "Organizations that support and align with the mission — strategic engagement, advisory input, ecosystem development, research, public-interest participation. Non-technical.",
+      "Organizations that support and align with the mission: strategic engagement, advisory input, ecosystem development, research, public-interest participation. Non-technical.",
     contrib:
-      "Organizations and individuals contributing technical & standards work — software, specifications, credential schemas, registry artifacts, documentation — on a recurring or substantial basis.",
+      "Organizations and individuals contributing technical & standards work: software, specifications, credential schemas, registry artifacts, documentation, on a recurring or substantial basis.",
   },
   {
     label: "How you participate",
@@ -40,8 +41,8 @@ const ROWS: { label: string; assoc: string; contrib: string }[] = [
   {
     label: "Governance",
     assoc:
-      "None — no voting, governance, validator, or financial rights; no path to the Council.",
-    contrib: "None — same as Associate.",
+      "None: no voting, governance, validator, or financial rights; no path to the Council.",
+    contrib: "None, same as Associate.",
   },
 ];
 
@@ -54,7 +55,7 @@ async function duesRow(): Promise<(typeof ROWS)[number]> {
     assoc:
       lowest && highest
         ? `Sliding scale by org size: ${formatEur(lowest.amount)} (${lowest.label}) up to ${formatEur(highest.amount)} (${highest.label}). Non-refundable; hardship & non-profit/government adjustments at the Foundation's discretion.`
-        : "Sliding scale by organization size — see the application form. Non-refundable; hardship & non-profit/government adjustments at the Foundation's discretion.",
+        : "Sliding scale by organization size, see the application form. Non-refundable; hardship & non-profit/government adjustments at the Foundation's discretion.",
     contrib: "free.",
   };
 }
@@ -64,7 +65,8 @@ export default async function JoinPage() {
   rows.splice(3, 0, await duesRow()); // after "Obligations", before "Governance"
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="bridge" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Join</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
@@ -96,19 +98,19 @@ export default async function JoinPage() {
           {/* Card headers */}
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <div className="card">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="display text-2xl">Associate Member</h2>
                 <span className="badge badge-purple">dues by org size</span>
               </div>
               <p className="text-sm text-muted">Supporters &amp; aligners.</p>
             </div>
             <div className="card">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="display text-2xl">Contributor Member</h2>
                 <span className="badge badge-green">free</span>
               </div>
               <p className="text-sm text-muted">
-                Technical &amp; standards contributors — organizations or individuals.
+                Technical &amp; standards contributors, organizations or individuals.
               </p>
             </div>
           </div>

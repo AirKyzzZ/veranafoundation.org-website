@@ -9,6 +9,7 @@ import WorkingGroupCards from "@/app/components/WorkingGroupCards";
 import { WG_REGIONS, regionLabel } from "@/app/lib/regions";
 import { languageNative } from "@/app/lib/languages";
 import type { WgRegion } from "@prisma/client";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Working groups",
@@ -88,7 +89,8 @@ export default async function WorkingGroupsPage({
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="boats" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Working groups</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
@@ -96,10 +98,8 @@ export default async function WorkingGroupsPage({
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
-            The working groups author the specifications, build and maintain the
-            open-source software, and shape the open trust layer. Join the ones
-            your membership grants — across every organization you belong to —
-            and the meetings land straight in your calendar.
+            The groups write the specifications and maintain the software. Join the
+            ones your membership covers and the meetings land in your calendar.
           </p>
         </div>
       </section>
@@ -108,7 +108,7 @@ export default async function WorkingGroupsPage({
       {showMembershipNotice && (
         <section className="border-b border-rule reveal">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div className="card border-l-[3px]" style={{ borderLeftColor: "var(--color-purple)" }}>
+            <div className="card">
               <h2 className="display text-xl">
                 Working-group participation requires membership
               </h2>

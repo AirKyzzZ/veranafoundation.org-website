@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Ecosystem",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
 export default function EcosystemPage() {
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="bridge" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Ecosystem</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">

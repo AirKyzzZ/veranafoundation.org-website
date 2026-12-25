@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <p className="tag mb-4">Legal</p>
           <h1 className="display text-4xl sm:text-5xl">Privacy Policy</h1>
           <div className="accent-line mt-6" />
-          <p className="text-xs tracking-wider uppercase text-muted mt-8">
+          <p className="text-sm text-muted mt-8">
             <strong className="text-ink">Last updated.</strong> 2026-06-19
           </p>
         </div>

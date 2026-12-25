@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/app/lib/db";
 import { flagEmoji, countryName } from "@/app/lib/countries";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Members",
@@ -54,7 +55,8 @@ export default async function MembersPage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="hull" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Members</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
@@ -62,9 +64,8 @@ export default async function MembersPage() {
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
-            Associate members fund and govern the open trust layer; Contributors
-            build it. Together they keep verifiable trust a public utility — not
-            a product.
+            Associate members fund and govern the open trust layer. Contributors
+            build it.
           </p>
         </div>
       </section>
@@ -121,7 +122,7 @@ export default async function MembersPage() {
             <p className="text-muted">
               Contributor members will appear here.{" "}
               <Link href="/apply" className="text-purple hover:underline">
-                Join as a Contributor — it&rsquo;s free →
+                Join as a Contributor, it&rsquo;s free →
               </Link>
             </p>
           ) : (

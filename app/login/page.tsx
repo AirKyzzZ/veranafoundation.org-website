@@ -27,7 +27,7 @@ export default async function LoginPage({
           </div>
           <h1 className="display text-2xl text-center">Sign in</h1>
           <p className="text-sm text-muted text-center mt-1 mb-6">
-            Continue to your Verana Foundation account — passwordless.
+            Continue to your Verana Foundation account, no password needed.
           </p>
           <LoginForm callbackUrl={callbackUrl ?? "/account"} />
         </div>

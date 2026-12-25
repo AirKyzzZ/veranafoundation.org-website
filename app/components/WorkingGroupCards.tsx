@@ -29,9 +29,9 @@ export default function WorkingGroupCards({
             href={`/working-groups/${wg.slug}`}
             className="wg-tile block hover:no-underline"
           >
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <p className="display text-lg text-ink">{wg.name}</p>
-              <span className="flex flex-wrap items-center justify-end gap-2 flex-shrink-0">
+              <span className="flex flex-wrap items-center gap-2">
                 {wg.joined && <span className="badge badge-green">Joined</span>}
                 {wg.requested && <span className="badge badge-amber">Requested</span>}
                 {wg.visibility === "private" && <span className="badge badge-amber">Private</span>}

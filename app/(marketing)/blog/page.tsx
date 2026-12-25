@@ -3,6 +3,7 @@ import Link from "next/link";
 import { listPostsWithPreview } from "@/app/lib/blog";
 import { Markdown } from "@/app/components/Markdown";
 import { AuthorByline } from "@/app/components/AuthorByline";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -30,7 +31,8 @@ export default async function BlogPage() {
 
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="boats" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Blog</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight">
@@ -72,7 +74,7 @@ export default async function BlogPage() {
                         social={p.authorSocial}
                         size={36}
                       />
-                      <p className="text-xs uppercase tracking-wider text-muted font-mono">
+                      <p className="text-sm text-muted">
                         {p.tag}
                         {p.date ? ` · ${formatDate(p.date)}` : ""}
                       </p>

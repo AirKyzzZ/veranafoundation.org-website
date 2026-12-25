@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "./ContactForm";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="raft" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Contact</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight">
@@ -18,9 +20,8 @@ export default function ContactPage() {
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-muted max-w-2xl leading-relaxed">
-            The form below is the way to reach us. We do not publish email
-            addresses — they collect more spam than signal — so every inquiry is
-            handled internally without exposing a contact endpoint.
+            Use the form below. We do not publish email addresses, and every message
+            is handled internally.
           </p>
         </div>
       </section>
@@ -32,7 +33,7 @@ export default function ContactPage() {
               <p className="tag mb-3">Why this form</p>
               <h2 className="display text-2xl">Routed internally.</h2>
               <ul className="mt-6 space-y-4 text-sm text-muted">
-                <li>No email addresses exposed — nothing in HTML or metadata.</li>
+                <li>No email addresses exposed, in the page or its metadata.</li>
                 <li>
                   Self-hosted anti-abuse (honeypot + time-to-submit). No
                   Turnstile, hCaptcha, or reCAPTCHA.
@@ -101,7 +102,7 @@ export default function ContactPage() {
             <div className="card">
               <h3>Press kit</h3>
               <p className="text-sm text-muted">
-                Logos and boilerplate on request — use inquiry type{" "}
+                Logos and boilerplate on request: use inquiry type{" "}
                 <em>Press</em> on the form.
               </p>
             </div>
@@ -126,13 +127,13 @@ export default function ContactPage() {
             </address>
             <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-4 mt-6 text-sm">
               <div>
-                <dt className="text-xs tracking-wider uppercase text-muted">
+                <dt className="text-sm text-muted">
                   Steward (registry)
                 </dt>
                 <dd className="text-ink mt-1">2060 OÜ · 16853041 (Estonia)</dd>
               </div>
               <div>
-                <dt className="text-xs tracking-wider uppercase text-muted">
+                <dt className="text-sm text-muted">
                   Foundation entity
                 </dt>
                 <dd className="text-ink mt-1">To be confirmed on incorporation</dd>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getProgram, getCertificators, CERT_REPO_URL } from "@/app/lib/certification";
 import { TrackCard } from "@/app/components/CertificationCards";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Certification",
@@ -38,7 +39,8 @@ export default async function CertificationPage() {
 
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="hull" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Certification</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
@@ -96,7 +98,7 @@ export default async function CertificationPage() {
                   <div key={l.level} className="card">
                     <span className="badge badge-purple self-start">level {l.level}</span>
                     <h3>{l.name}</h3>
-                    <p className="text-xs uppercase tracking-wider text-muted font-mono">{l.subtitle}</p>
+                    <p className="text-sm text-muted">{l.subtitle}</p>
                     <p className="text-sm text-muted leading-relaxed">{l.how}</p>
                     <p className="text-xs text-muted mt-auto">Valid {l.validityYears} years, renewable.</p>
                   </div>
@@ -148,7 +150,7 @@ export default async function CertificationPage() {
                   <div key={d.slug} className="card">
                     <h3>{d.name}</h3>
                     <p className="text-sm text-muted leading-relaxed">{d.for}</p>
-                    <p className="text-xs uppercase tracking-wider text-muted font-mono mt-2">Certified staff</p>
+                    <p className="text-sm text-muted mt-2">Certified staff</p>
                     <ul className="text-sm text-muted space-y-1">
                       {d.staff.map((s, i) => (
                         <li key={i}>
@@ -159,7 +161,7 @@ export default async function CertificationPage() {
                         </li>
                       ))}
                     </ul>
-                    <p className="text-xs uppercase tracking-wider text-muted font-mono mt-2">Evidence</p>
+                    <p className="text-sm text-muted mt-2">Evidence</p>
                     <ul className="text-sm text-muted space-y-1">
                       {d.evidence.map((e) => (
                         <li key={e}>{e}</li>

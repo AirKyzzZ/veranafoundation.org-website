@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,7 +12,8 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="hull" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">About</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
@@ -19,12 +21,8 @@ export default function AboutPage() {
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
-            The Verana Foundation is a non-profit dedicated to rebuilding
-            digital trust in an era of agentic AI, identity theft,
-            misinformation, and opaque governance. It stewards open standards
-            and decentralized infrastructure for secure, verifiable,
-            interoperable, and privacy-respecting communication between people,
-            services, and AI agents.
+            We look after open standards and software that let people, services and
+            AI agents prove who they are, securely and with respect for privacy.
           </p>
         </div>
       </section>
@@ -124,9 +122,9 @@ export default function AboutPage() {
             <span className="badge badge-green self-start">two classes</span>
             <h3>Membership</h3>
             <p className="text-sm text-muted leading-relaxed">
-              There are two membership classes —{" "}
+              There are two membership classes,{" "}
               <strong className="text-ink">Associate Member</strong> and{" "}
-              <strong className="text-ink">Contributor Member</strong> — the
+              <strong className="text-ink">Contributor Member</strong>, the
               latter open to both organizations and individuals. Founding
               members are 2060 OÜ, Mobiera, and Orchestrating Identity. To
               participate in the working groups, see{" "}
@@ -151,14 +149,12 @@ export default function AboutPage() {
       {/* What the Foundation is not */}
       <section className="reveal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div
-            className="card border-l-[3px]"
-            style={{ borderLeftColor: "var(--color-purple)" }}
+          <div className="card"
           >
             <h3>What the Foundation is not</h3>
             <ul className="text-sm text-muted leading-relaxed list-disc pl-5 space-y-1">
               <li>
-                Not the network&rsquo;s governance or security body — that is
+                Not the network&rsquo;s governance or security body: that is
                 the{" "}
                 <a
                   href="https://veranacouncil.org"
