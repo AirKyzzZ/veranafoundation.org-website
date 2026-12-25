@@ -274,7 +274,7 @@ export default function WorkingGroupAdminCard({ wg }: { wg: AdminWg }) {
         </form>
       ) : (
         <>
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <p className="display text-lg text-ink">{wg.name}</p>
             <div className="flex items-center gap-2 flex-shrink-0">
               <span
