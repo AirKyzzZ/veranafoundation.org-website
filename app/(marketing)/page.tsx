@@ -21,7 +21,7 @@ const SPECS = [
 
 const SOFTWARE = [
   {
-    repo: "verana-labs/verana",
+    repo: "verana-labs/verana-node",
     name: "Verana Ledger",
     desc: "Cosmos-SDK Layer-1 reference implementation of the VPR spec, with council-based governance.",
     license: "AGPL-3.0",
