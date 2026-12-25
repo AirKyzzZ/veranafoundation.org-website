@@ -91,7 +91,8 @@ export default function Nav() {
                 />
               </svg>
               <span>
-                Verana<span className="dot">Foundation</span>
+                Verana{" "}
+                <span className="dot">Foundation</span>
               </span>
             </Link>
 

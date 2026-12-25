@@ -51,7 +51,8 @@ export default function Footer() {
               />
             </svg>
             <span>
-              Verana<span className="dot">Foundation</span>
+              Verana{" "}
+              <span className="dot">Foundation</span>
             </span>
           </Link>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
@@ -144,7 +145,11 @@ export default function Footer() {
           <div className="mt-14 pt-8 border-t border-rule flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
             <p>
               © {year} Verana Foundation (in formation, stewarded by{" "}
-              <a href="https://2060.io" rel="noopener">
+              <a
+                href="https://2060.io"
+                rel="noopener"
+                className="underline! underline-offset-2"
+              >
                 2060 OÜ
               </a>
               )
