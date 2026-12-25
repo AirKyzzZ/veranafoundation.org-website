@@ -14,6 +14,7 @@
 const ORG = "verana-labs";
 const API = "https://api.github.com";
 const REVALIDATE = 86400; // 1 day
+const IMPORTED_REPOS = new Set(["cosmos-group"]);
 
 type Repo = {
   name: string;
@@ -21,6 +22,7 @@ type Repo = {
   forks_count: number;
   pushed_at: string;
   archived: boolean;
+  disabled: boolean;
   fork: boolean;
 };
 
@@ -68,7 +70,9 @@ export async function getOrgStats(): Promise<OrgStats | null> {
     const repos = (await res.json()) as Repo[];
     if (!Array.isArray(repos)) return null;
 
-    const active = repos.filter((r) => !r.archived && !r.fork);
+    const active = repos.filter(
+      (r) => !r.archived && !r.disabled && !r.fork && !IMPORTED_REPOS.has(r.name)
+    );
     const stars = active.reduce((s, r) => s + (r.stargazers_count || 0), 0);
     const forks = active.reduce((s, r) => s + (r.forks_count || 0), 0);
 
