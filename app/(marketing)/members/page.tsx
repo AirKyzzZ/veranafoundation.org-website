@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/app/lib/db";
 import { flagEmoji, countryName } from "@/app/lib/countries";
+import ArrowIcon from "@/app/components/ArrowIcon";
 import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
@@ -56,7 +57,7 @@ export default async function MembersPage() {
     <>
       {/* Hero */}
       <section className="band page-head">
-        <PageHeadArt name="hull" />
+        <PageHeadArt name="members" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Members</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
@@ -73,9 +74,7 @@ export default async function MembersPage() {
       {/* Associates */}
       <section className="border-b border-rule">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">Associate members</p>
-          <h2 className="display text-3xl">Supporting organizations</h2>
-          <div className="accent-line mt-4 mb-10" />
+          <h2 className="display text-4xl mb-10">Associate members</h2>
           {associates.length === 0 ? (
             <p className="text-muted">
               Associate members will appear here.{" "}
@@ -115,9 +114,7 @@ export default async function MembersPage() {
       {/* Contributors */}
       <section className="border-b border-rule">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">Contributors</p>
-          <h2 className="display text-3xl">Building the trust layer</h2>
-          <div className="accent-line mt-4 mb-10" />
+          <h2 className="display text-4xl mb-10">Contributors</h2>
           {contributors.length === 0 ? (
             <p className="text-muted">
               Contributor members will appear here.{" "}
@@ -149,16 +146,16 @@ export default async function MembersPage() {
       {/* CTA */}
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="card max-w-2xl">
-            <p className="tag mb-3">Join them</p>
-            <h3 className="display text-2xl">Your organization belongs here</h3>
-            <p className="text-sm text-muted leading-relaxed mt-2">
+          <div className="max-w-2xl">
+            <h2 className="display text-4xl">Become a member</h2>
+            <p className="text-lg text-muted leading-relaxed mt-5">
               Contributor membership is free for individuals and organizations
               doing technical and standards work; Associate membership funds the
               Foundation and carries governance rights.
             </p>
-            <Link href="/join" className="btn btn-primary w-fit mt-5">
-              Become a member
+            <Link href="/join" className="btn btn-primary btn-arrow mt-8">
+              Compare and join
+              <ArrowIcon />
             </Link>
           </div>
         </div>
