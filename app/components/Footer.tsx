@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord, faLinkedinIn, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { CONSENT_EVENT } from "./Analytics";
+import FooterMark from "./FooterMark";
 
 const CONSENT_KEY = "vf-cookie-consent";
 
@@ -35,12 +36,12 @@ export default function Footer() {
   return (
     <>
       <footer className="site-footer">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
           <Link
             href="/"
-            className="wordmark mb-14 inline-flex items-center gap-4"
+            className="wordmark mb-12 inline-flex items-center gap-2.5"
           >
-            <svg viewBox="0 0 54 52" className="w-9 sm:w-12" aria-hidden="true">
+            <svg viewBox="0 0 54 52" className="w-7" aria-hidden="true">
               <path
                 fill="currentColor"
                 d="M26.9932 51.6972L5.805 11.0977L2.91263 16.2161L0 10.6048L5.98725 0L26.9932 40.2483L47.9993 0L54 10.6217L51.0773 16.2161L48.1849 11.0977L26.9932 51.6972Z"
@@ -182,6 +183,7 @@ export default function Footer() {
               </div>
             </div>
           </div>
+          <FooterMark />
         </div>
       </footer>
 
