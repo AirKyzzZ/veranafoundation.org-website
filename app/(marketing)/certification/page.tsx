@@ -21,7 +21,7 @@ const STEPS = [
   },
   {
     title: "Pass the Level 1 exam online",
-    text: "Fundamentals is a single online exam administered by the Foundation. No certificator is needed, and it is free during the first year.",
+    text: "Fundamentals is a single online exam administered by the Foundation. No certificator is needed, and it is free until the end of 2027.",
   },
   {
     title: "Go deeper with a certificator",

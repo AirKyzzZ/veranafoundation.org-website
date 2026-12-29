@@ -126,8 +126,8 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
               <h3>How to enrol</h3>
               {isFundamentals ? (
                 <p className="text-sm text-muted leading-relaxed">
-                  Online, on this site, when the first exam window opens. Free during the first year
-                  of the program.
+                  Online, on this site, when the first exam window opens. Free until the end of
+                  2027.
                 </p>
               ) : (
                 <p className="text-sm text-muted leading-relaxed">
