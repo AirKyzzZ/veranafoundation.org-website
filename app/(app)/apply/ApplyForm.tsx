@@ -228,7 +228,7 @@ export default function ApplyForm({
                     hasLogo={hasLogo}
                     onPick={setHasLogo}
                     keptLogo={keptLogo}
-                    consentDefault={draft?.logoDisplayConsent ?? true}
+                    consentDefault={draft?.logoDisplayConsent ?? false}
                   />
                 </>
               ) : (
@@ -268,7 +268,7 @@ export default function ApplyForm({
                 hasLogo={hasLogo}
                 onPick={setHasLogo}
                 keptLogo={keptLogo}
-                consentDefault={draft?.logoDisplayConsent ?? true}
+                consentDefault={draft?.logoDisplayConsent ?? false}
               />
               <div className="form-field">
                 <label htmlFor="vatNumber">
@@ -362,7 +362,7 @@ export default function ApplyForm({
             <input
               type="checkbox"
               name="socialAnnouncementConsent"
-              defaultChecked={draft?.socialAnnouncementConsent ?? true}
+              defaultChecked={draft?.socialAnnouncementConsent ?? false}
               className="mt-1"
             />
             <span>You may announce our membership on the Foundation&rsquo;s social networks.</span>
@@ -494,7 +494,7 @@ function LogoField({
   hasLogo,
   onPick,
   keptLogo = false,
-  consentDefault = true,
+  consentDefault = false,
 }: {
   hasLogo: boolean;
   onPick: (has: boolean) => void;
