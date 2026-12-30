@@ -61,6 +61,15 @@ export default function ApplyForm({
     applyMember,
     {},
   );
+  const redirecting = useRef(false);
+  redirecting.current = pending;
+  // Next.js keeps the old scroll position when a server action redirects.
+  useEffect(
+    () => () => {
+      if (redirecting.current) window.scrollTo({ top: 0, behavior: "instant" });
+    },
+    [],
+  );
   const reviewRef = useRef<HTMLFieldSetElement>(null);
   const payRef = useRef<HTMLDivElement>(null);
   const acceptRef = useRef<HTMLSpanElement>(null);
