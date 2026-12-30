@@ -15,7 +15,7 @@ export default function CookiesPage() {
           <h1 className="display text-4xl sm:text-5xl">Cookie Policy</h1>
           <div className="accent-line mt-6" />
           <p className="text-sm text-muted mt-8">
-            <strong className="text-ink">Last updated.</strong> 2026-06-06
+            <strong className="text-ink">Last updated.</strong> 2026-12-30
           </p>
         </div>
       </section>

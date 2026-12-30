@@ -15,7 +15,7 @@ export default function PrivacyPage() {
           <h1 className="display text-4xl sm:text-5xl">Privacy Policy</h1>
           <div className="accent-line mt-6" />
           <p className="text-sm text-muted mt-8">
-            <strong className="text-ink">Last updated.</strong> 2026-06-19
+            <strong className="text-ink">Last updated.</strong> 2026-12-30
           </p>
         </div>
       </section>

@@ -15,7 +15,7 @@ export default function TermsPage() {
           <h1 className="display text-4xl sm:text-5xl">Terms of Use</h1>
           <div className="accent-line mt-6" />
           <p className="text-sm text-muted mt-8">
-            <strong className="text-ink">Last updated.</strong> 2026-06-11
+            <strong className="text-ink">Last updated.</strong> 2026-12-30
           </p>
         </div>
       </section>
