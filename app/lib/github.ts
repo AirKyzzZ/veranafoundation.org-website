@@ -15,6 +15,7 @@ const ORG = "verana-labs";
 const API = "https://api.github.com";
 const REVALIDATE = 86400; // 1 day
 const IMPORTED_REPOS = new Set(["cosmos-group"]);
+const SECOND_CONTRIBUTOR = "genaris";
 
 type Repo = {
   name: string;
@@ -112,8 +113,13 @@ export async function getOrgStats(): Promise<OrgStats | null> {
       })
     );
 
-    const contributors = [...merged.values()]
-      .sort((a, b) => b.contributions - a.contributions)
+    const ranked = [...merged.values()].sort(
+      (a, b) => b.contributions - a.contributions
+    );
+    const secondIndex = ranked.findIndex((c) => c.login === SECOND_CONTRIBUTOR);
+    if (secondIndex > 1) ranked.splice(1, 0, ...ranked.splice(secondIndex, 1));
+
+    const contributors = ranked
       .slice(0, 32)
       .map(({ login, avatar_url, html_url }) => ({
         login,

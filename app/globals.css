@@ -534,6 +534,24 @@ body:has(.cookie-banner) .site-footer {
   mix-blend-mode: screen;
 }
 
+.avatar-stack {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+  padding-left: 0.5rem;
+}
+.avatar-stack li {
+  position: relative;
+  margin-left: -0.5rem;
+}
+.avatar-stack li:hover,
+.avatar-stack li:focus-within {
+  z-index: 1;
+}
+.avatar-stack .avatar-print {
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
 /* Stat / metric tile --------------------------------------------- */
 .stat {
   font-family: var(--font-display);

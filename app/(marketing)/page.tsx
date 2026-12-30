@@ -273,9 +273,9 @@ export default async function HomePage() {
           </div>
           <HomeWorkingGroups />
           {stats && stats.contributors.length > 0 && (
-            <div className="mt-14 grid lg:grid-cols-[1fr_1fr_26rem] gap-y-6 items-start">
+            <div className="mt-14 grid lg:grid-cols-[1fr_1fr_26rem] gap-y-6 items-center">
               <h3 className="display text-3xl">People who write the specs and the code</h3>
-              <ul className="flex flex-wrap gap-2 lg:col-span-2">
+              <ul className="avatar-stack lg:col-span-2 lg:justify-end">
                 {stats.contributors.map((c) => (
                   <li key={c.login}>
                     <a
