@@ -44,7 +44,7 @@ export default function PrivacyPage() {
         <h2>Data controller</h2>
         <p>
           The Verana Foundation is in formation. Until incorporation, the data
-          controller is <strong>2060 OÜ</strong>, Ahtri tn 12, 10151 Tallinn,
+          controller is <strong>2060 OÜ</strong>, Narva mnt 5, 10117 Tallinn,
           Estonia (registry 16853041), acting as the Foundation&rsquo;s steward;
           thereafter the incorporated Foundation. For privacy matters, use the{" "}
           <a href="/contact">contact form</a> with inquiry type{" "}

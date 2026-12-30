@@ -75,7 +75,7 @@ export default function ContactPage() {
               <strong className="text-ink block text-lg">
                 Verana Foundation (in formation)
               </strong>
-              represented by 2060 OÜ, Ahtri tn 12, 10151 Tallinn, Estonia
+              represented by 2060 OÜ, Narva mnt 5, 10117 Tallinn, Estonia
             </address>
             <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-4 mt-6 text-sm">
               <div>
