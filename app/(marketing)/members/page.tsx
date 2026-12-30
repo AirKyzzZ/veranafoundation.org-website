@@ -78,7 +78,7 @@ export default async function MembersPage() {
           {associates.length === 0 ? (
             <p className="text-muted">
               Associate members will appear here.{" "}
-              <Link href="/join" className="text-purple hover:underline">
+              <Link href="/join" className="text-purple hover:underline non-member">
                 Become the first →
               </Link>
             </p>
@@ -118,7 +118,7 @@ export default async function MembersPage() {
           {contributors.length === 0 ? (
             <p className="text-muted">
               Contributor members will appear here.{" "}
-              <Link href="/apply" className="text-purple hover:underline">
+              <Link href="/apply" className="text-purple hover:underline non-member">
                 Join as a Contributor, it&rsquo;s free →
               </Link>
             </p>
@@ -138,7 +138,7 @@ export default async function MembersPage() {
       </section>
 
       {/* CTA */}
-      <section className="band">
+      <section className="band non-member">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="max-w-2xl">
             <h2 className="display text-4xl lg:text-5xl">Become a member</h2>

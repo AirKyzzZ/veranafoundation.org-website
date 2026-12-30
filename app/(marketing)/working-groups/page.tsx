@@ -119,7 +119,7 @@ export default async function WorkingGroupsPage({
               <strong className="text-ink">Contributor</strong> members. The{" "}
               <strong className="text-ink">Business Cases WG</strong> requires{" "}
               <strong className="text-ink">Associate</strong> membership.{" "}
-              <Link href="/join" className="text-purple underline underline-offset-4">
+              <Link href="/join" className="non-member text-purple underline underline-offset-4">
                 Compare and join →
               </Link>
             </p>
@@ -193,7 +193,7 @@ export default async function WorkingGroupsPage({
                 contributions. If you do technical work regularly, join as a{" "}
                 <strong>Contributor Member</strong> (free).
               </p>
-              <Link href="/join">Join the Foundation →</Link>
+              <Link href="/join" className="non-member">Join the Foundation →</Link>
             </div>
           </div>
           <p className="mt-14">

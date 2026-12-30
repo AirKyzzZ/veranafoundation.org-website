@@ -77,7 +77,7 @@ export default function Footer() {
             <div>
               <h3>Participate</h3>
               <ul className="space-y-2">
-                <li>
+                <li className="non-member">
                   <Link href="/join">Join the Foundation</Link>
                 </li>
                 <li>

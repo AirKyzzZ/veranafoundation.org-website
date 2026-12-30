@@ -271,7 +271,7 @@ export default function LeadConsole({
             </p>
             <input
               type="text"
-              className="mt-3 text-sm w-full max-w-sm"
+              className="field mt-3 text-sm max-w-sm"
               placeholder="Optional note (e.g. public holiday)"
               value={cancelNote}
               onChange={(e) => setCancelNote(e.target.value)}
@@ -520,7 +520,7 @@ export default function LeadConsole({
             type="email"
             required
             placeholder="Add a lead by email"
-            className="text-sm flex-1 min-w-0"
+            className="field text-sm flex-1 min-w-0"
           />
           <button type="submit" className="btn text-sm" disabled={adding}>
             {adding ? "Adding…" : "Add"}
@@ -618,7 +618,7 @@ export default function LeadConsole({
             type="email"
             required
             placeholder="Invite a participant by email"
-            className="text-sm flex-1 min-w-0"
+            className="field text-sm flex-1 min-w-0"
           />
           <button type="submit" className="btn text-sm" disabled={inviting}>
             {inviting ? "Inviting…" : "Invite"}

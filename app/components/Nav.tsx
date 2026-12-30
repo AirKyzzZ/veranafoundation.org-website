@@ -38,6 +38,10 @@ export default function Nav() {
   }, [pathname]);
 
   useEffect(() => {
+    document.documentElement.toggleAttribute("data-member", !!me?.isMember);
+  }, [me]);
+
+  useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 

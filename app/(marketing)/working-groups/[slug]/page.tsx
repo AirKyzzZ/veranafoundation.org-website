@@ -166,52 +166,54 @@ export default async function WorkingGroupPage({
       {/* Meetings */}
       <section className="border-b border-rule">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-3 gap-x-8 gap-y-10">
-          <div>
+          <div className={wg.schedule ? undefined : "lg:col-span-3 grid lg:grid-cols-3 gap-x-8"}>
             <h2 className="display text-3xl lg:text-4xl">Meetings</h2>
+            <div className="lg:col-span-2">
 
-            {wg.schedule ? (
-              <>
-                <p className="mt-3 text-muted">
-                  {describeRrule(wg.schedule.rrule, wg.schedule.startsAt, wg.schedule.timezone)}
-                  {" · "}{wg.schedule.durationMin} min
-                </p>
-                <p className="mt-1 text-sm text-muted">
-                  Dates are shown in your own timezone.
-                  {hideContent && " The meeting link is shared with members once a lead approves your request."}
-                  {wg.autoMinutes && (
-                    <>
-                      {" "}Meetings are transcribed automatically; an AI assistant drafts
-                      the minutes, which a lead reviews before publication. Transcripts
-                      stay internal to the group.
-                    </>
-                  )}
-                </p>
-                {(joined || lead) && wg.schedule.meetLink && (
-                  <p className="mt-3">
-                    <a href={wg.schedule.meetLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary text-sm">
-                      Join the meeting (Google Meet)
-                    </a>
+              {wg.schedule ? (
+                <>
+                  <p className="mt-3 text-muted">
+                    {describeRrule(wg.schedule.rrule, wg.schedule.startsAt, wg.schedule.timezone)}
+                    {" · "}{wg.schedule.durationMin} min
                   </p>
-                )}
-              </>
-            ) : (
-              <p className="mt-3 text-muted">
-                No meeting schedule yet{lead ? ". Set one below." : "."}
-              </p>
-            )}
+                  <p className="mt-1 text-sm text-muted">
+                    Dates are shown in your own timezone.
+                    {hideContent && " The meeting link is shared with members once a lead approves your request."}
+                    {wg.autoMinutes && (
+                      <>
+                        {" "}Meetings are transcribed automatically; an AI assistant drafts
+                        the minutes, which a lead reviews before publication. Transcripts
+                        stay internal to the group.
+                      </>
+                    )}
+                  </p>
+                  {(joined || lead) && wg.schedule.meetLink && (
+                    <p className="mt-3">
+                      <a href={wg.schedule.meetLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary text-sm">
+                        Join the meeting (Google Meet)
+                      </a>
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p className="mt-3 text-muted">
+                  No meeting schedule yet{lead ? ". Set one below." : "."}
+                </p>
+              )}
 
-            <div className="mt-8">
-              <JoinControls
-                wgId={wg.id}
-                signedIn={!!user}
-                accessible={accessible}
-                joined={joined}
-                lockReason={lockReason(wg.requiredClass)}
-                hasSchedule={!!wg.schedule}
-                transcribed={wg.autoMinutes}
-                visibility={wg.visibility}
-                requestStatus={requestStatus}
-              />
+              <div className="mt-8">
+                <JoinControls
+                  wgId={wg.id}
+                  signedIn={!!user}
+                  accessible={accessible}
+                  joined={joined}
+                  lockReason={lockReason(wg.requiredClass)}
+                  hasSchedule={!!wg.schedule}
+                  transcribed={wg.autoMinutes}
+                  visibility={wg.visibility}
+                  requestStatus={requestStatus}
+                />
+              </div>
             </div>
           </div>
           {wg.schedule && (
@@ -309,7 +311,7 @@ export default async function WorkingGroupPage({
                     ? (s.recordedBy.displayName ?? s.recordedBy.name ?? "—")
                     : "—";
                   return (
-                    <details key={s.id} className="line-row">
+                    <details key={s.id} className="line-row session-row">
                       <summary className="cursor-pointer">
                         <span className="flex flex-wrap items-center justify-between gap-3">
                           <span className="font-medium">

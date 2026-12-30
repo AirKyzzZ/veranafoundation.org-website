@@ -148,7 +148,7 @@ export default async function HomePage() {
                 Read the standards
                 <ArrowIcon to="below" />
               </a>
-              <Link href="/join" className="btn btn-secondary btn-arrow">
+              <Link href="/join" className="btn btn-secondary btn-arrow non-member">
                 Join
                 <ArrowIcon />
               </Link>
@@ -157,9 +157,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="specifications" className="scroll-mt-16">
+      <section>
         <div className={`${WRAP} py-20 lg:py-28`}>
-          <div className="section-head">
+          <div id="specifications" className="section-head">
             <h2 className="display text-4xl lg:text-6xl">
               Two standards, written in the open
             </h2>
@@ -373,7 +373,7 @@ export default async function HomePage() {
               </p>
             </div>
           </div>
-          <div className="mt-12">
+          <div className="mt-12 non-member">
             <Link href="/join" className="btn btn-primary btn-arrow">
               Compare and join
               <ArrowIcon />
