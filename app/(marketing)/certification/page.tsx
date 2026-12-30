@@ -135,10 +135,10 @@ export default async function CertificationPage() {
             <picture>
               <source
                 media="(max-width: 40rem)"
-                srcSet="/assets/img/engraving/raft-small.avif"
+                srcSet="/assets/img/engraving/gates-small.avif"
               />
               <img
-                src="/assets/img/engraving/raft.avif"
+                src="/assets/img/engraving/gates.avif"
                 alt=""
                 loading="lazy"
                 className="engraving-strip"
@@ -150,34 +150,47 @@ export default async function CertificationPage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-4">
               <div className="section-head">
                 <h2 className="display text-4xl lg:text-5xl">Three designations for organizations</h2>
-                <p className="text-muted">
+                <p>
                   An organization is certified through an Authorized Certificator, based on its
                   certified staff and on evidence of real work. Every designation requires at least a
                   Contributor membership of the Foundation.
                 </p>
               </div>
-              <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
+              <div className="designations">
                 {program.designations.map((d) => (
-                  <div key={d.slug} className="ruled ruled-rows">
-                    <h3>{d.name}</h3>
-                    <p>{d.for}</p>
-                    <h4>Certified staff</h4>
-                    <ul>
-                      {d.staff.map((s, i) => (
-                        <li key={i}>
-                          {s.count} in{" "}
-                          {s.tracks
-                            .map((slug) => program.tracks.find((t) => t.slug === slug)?.name ?? slug)
-                            .join(" or ")}
-                        </li>
-                      ))}
-                    </ul>
-                    <h4>Evidence</h4>
-                    <ul>
-                      {d.evidence.map((e) => (
-                        <li key={e}>{e}</li>
-                      ))}
-                    </ul>
+                  <div key={d.slug} className="designation">
+                    <div>
+                      <h3 className="display text-2xl">{d.name}</h3>
+                      <p className="mt-3">{d.for}</p>
+                    </div>
+                    <div>
+                      <h4>Certified staff you need</h4>
+                      <ul>
+                        {d.staff.map((s, i) => (
+                          <li key={i}>
+                            <span>{s.count}</span>
+                            <span>
+                              {s.tracks
+                                .map((slug) => program.tracks.find((t) => t.slug === slug)?.name ?? slug)
+                                .join(" or ")}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4>Evidence you show</h4>
+                      <ul>
+                        {d.evidence.map((e) => (
+                          <li key={e}>
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                              <path d="M2.5 8.5 6 12l7.5-8" />
+                            </svg>
+                            <span>{e}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 ))}
               </div>

@@ -41,7 +41,7 @@ export default async function LoginPage({
           media="(max-width: 64rem)"
           srcSet="/assets/img/engraving/head-join-small.avif"
         />
-        <img src="/assets/img/engraving/hull-small.avif" alt="" />
+        <img src="/assets/img/engraving/arch-small.avif" alt="" />
       </picture>
     </div>
   );

@@ -14,7 +14,7 @@ const SPECS = [
     name: "Verifiable Trust",
     desc: "How a person, a service or an AI agent proves who it is.",
     href: "https://verana-labs.github.io/verifiable-trust-spec/",
-    art: "hull",
+    art: "arch",
   },
   {
     name: "Verifiable Public Registry",
@@ -115,8 +115,8 @@ export default async function HomePage() {
           <img
             src={`${ART}/hero.avif`}
             alt=""
-            width={1920}
-            height={1493}
+            width={2520}
+            height={1200}
             fetchPriority="high"
           />
         </picture>
@@ -252,7 +252,7 @@ export default async function HomePage() {
             </dl>
           )}
         </div>
-        <Engraving name="forum" className="engraving-strip mt-10" />
+        <Engraving name="square" className="engraving-strip mt-10" />
       </section>
 
       <section>
