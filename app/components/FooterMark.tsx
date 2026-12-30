@@ -32,7 +32,7 @@ export default function FooterMark() {
 
   return (
     <div className="footer-mark" data-risen={risen} ref={ref} aria-hidden="true">
-      <svg viewBox="0 0 2784 694">
+      <svg viewBox="0 0 2784 680">
         {LETTERS.map((d, i) => (
           <path
             key={d.slice(0, 12)}

@@ -341,8 +341,10 @@ body {
   color: var(--color-purple);
   text-decoration: underline;
 }
-body:has(.cookie-banner) .site-footer {
-  padding-bottom: 15rem;
+@media (max-width: 47.99rem) {
+  body:has(.cookie-banner) .site-footer {
+    padding-bottom: 15rem;
+  }
 }
 .footer-mark {
   margin-top: 2.5rem;
@@ -362,9 +364,6 @@ body:has(.cookie-banner) .site-footer {
 @media (min-width: 48rem) {
   .footer-mark {
     margin-top: 3.5rem;
-  }
-  body:has(.cookie-banner) .site-footer {
-    padding-bottom: 9.5rem;
   }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
