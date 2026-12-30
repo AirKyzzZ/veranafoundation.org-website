@@ -80,7 +80,7 @@ export default async function CertificationPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <p className="text-sm text-muted">
               The curriculum could not be loaded right now. It is published at{" "}
-              <a href={CERT_REPO_URL} rel="noopener" className="text-purple hover:underline">
+              <a href={CERT_REPO_URL} target="_blank" rel="noopener" className="text-purple hover:underline">
                 {CERT_REPO_URL.replace("https://", "")} ↗
               </a>
               .
@@ -240,7 +240,7 @@ export default async function CertificationPage() {
             </p>
             <Link href="/certification/policy">Certification Policy →</Link>
             <Link href="/certification/candidate-terms">Candidate Terms →</Link>
-            <a href={CERT_REPO_URL} rel="noopener">
+            <a href={CERT_REPO_URL} target="_blank" rel="noopener">
               Curriculum on GitHub ↗
             </a>
           </div>

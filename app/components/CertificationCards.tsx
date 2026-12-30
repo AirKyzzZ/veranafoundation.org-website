@@ -98,7 +98,7 @@ export function CertificatorCard({
           ))}
         </dd>
       </dl>
-      <a href={c.website} rel="noopener" className="text-sm text-purple hover:underline mt-1">
+      <a href={c.website} target="_blank" rel="noopener" className="text-sm text-purple hover:underline mt-1">
         {c.website.replace(/^https?:\/\//, "")} ↗
       </a>
     </div>

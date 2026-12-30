@@ -87,7 +87,7 @@ export default function Footer() {
                   <Link href="/certification">Certification</Link>
                 </li>
                 <li>
-                  <a href="https://discord.gg/edjaFn252q" rel="noopener">
+                  <a href="https://discord.gg/edjaFn252q" target="_blank" rel="noopener">
                     Discord ↗
                   </a>
                 </li>
@@ -100,14 +100,14 @@ export default function Footer() {
               <h3>Open source</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="https://github.com/verana-labs" rel="noopener">
+                  <a href="https://github.com/verana-labs" target="_blank" rel="noopener">
                     GitHub ↗
                   </a>
                 </li>
                 <li>
                   <a
                     href="https://verana-labs.github.io/verifiable-trust-spec/"
-                    rel="noopener"
+                    target="_blank" rel="noopener"
                   >
                     Verifiable Trust spec ↗
                   </a>
@@ -115,7 +115,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="https://verana-labs.github.io/verifiable-trust-vpr-spec/"
-                    rel="noopener"
+                    target="_blank" rel="noopener"
                   >
                     VPR spec ↗
                   </a>
@@ -126,17 +126,17 @@ export default function Footer() {
               <h3>Related sites</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="https://veranacouncil.org" rel="noopener">
+                  <a href="https://veranacouncil.org" target="_blank" rel="noopener">
                     Verana Council ↗
                   </a>
                 </li>
                 <li>
-                  <a href="https://verana.io" rel="noopener">
+                  <a href="https://verana.io" target="_blank" rel="noopener">
                     Verana.io ↗
                   </a>
                 </li>
                 <li>
-                  <a href="https://docs.verana.io" rel="noopener">
+                  <a href="https://docs.verana.io" target="_blank" rel="noopener">
                     Documentation ↗
                   </a>
                 </li>
@@ -148,7 +148,7 @@ export default function Footer() {
               © {year} Verana Foundation (in formation, stewarded by{" "}
               <a
                 href="https://2060.io"
-                rel="noopener"
+                target="_blank" rel="noopener"
                 className="underline! underline-offset-2"
               >
                 2060 OÜ

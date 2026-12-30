@@ -97,7 +97,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Pr
             </ul>
             {client.clientUri && (
               <p className="text-xs text-muted mt-3">
-                Application site: <a href={client.clientUri} rel="noopener" className="text-purple hover:underline">{client.clientUri}</a>
+                Application site: <a href={client.clientUri} target="_blank" rel="noopener" className="text-purple hover:underline">{client.clientUri}</a>
               </p>
             )}
             <p className="text-xs text-muted mt-3">

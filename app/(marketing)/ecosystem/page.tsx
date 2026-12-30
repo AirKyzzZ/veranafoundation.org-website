@@ -40,10 +40,10 @@ export default function EcosystemPage() {
           <div className="ruled">
             <h2>Developer relations</h2>
             <p>Docs, SDKs and community support for the open-source software.</p>
-            <a href="https://verana.io" rel="noopener">
+            <a href="https://verana.io" target="_blank" rel="noopener">
               verana.io ↗
             </a>
-            <a href="https://docs.verana.io" rel="noopener">
+            <a href="https://docs.verana.io" target="_blank" rel="noopener">
               docs.verana.io ↗
             </a>
           </div>
@@ -86,7 +86,7 @@ export default function EcosystemPage() {
           </div>
           <a
             href="https://playground.testnet.verana.network"
-            rel="noopener"
+            target="_blank" rel="noopener"
             className="btn btn-primary btn-arrow mt-12"
           >
             Open the playground
@@ -102,7 +102,7 @@ export default function EcosystemPage() {
             <p>
               Independent builders already use the open protocol. One example is
               2060&rsquo;s{" "}
-              <a href="https://hologram.zone" rel="noopener">
+              <a href="https://hologram.zone" target="_blank" rel="noopener">
                 Hologram
               </a>
               , which shows that the standards work in production. The Foundation

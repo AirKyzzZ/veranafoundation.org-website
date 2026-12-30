@@ -39,13 +39,13 @@ export default function AboutPage() {
               </p>
               <a
                 href="https://verana-labs.github.io/verifiable-trust-spec/"
-                rel="noopener"
+                target="_blank" rel="noopener"
               >
                 Verifiable Trust ↗
               </a>
               <a
                 href="https://verana-labs.github.io/verifiable-trust-vpr-spec/"
-                rel="noopener"
+                target="_blank" rel="noopener"
               >
                 Verifiable Public Registry (VPR) ↗
               </a>
@@ -57,7 +57,7 @@ export default function AboutPage() {
                 the reference software. Contributors hold the copyright, so the
                 Foundation does not own the code.
               </p>
-              <a href="https://github.com/verana-labs" rel="noopener">
+              <a href="https://github.com/verana-labs" target="_blank" rel="noopener">
                 github.com/verana-labs ↗
               </a>
             </div>
@@ -80,7 +80,7 @@ export default function AboutPage() {
             <p>
               The Foundation is a non-profit, structured so that no single party
               can capture it. It is <strong>in formation</strong>.{" "}
-              <a href="https://2060.io" rel="noopener">
+              <a href="https://2060.io" target="_blank" rel="noopener">
                 2060 OÜ
               </a>{" "}
               organizes and stewards it until it is incorporated. The final legal
@@ -110,7 +110,7 @@ export default function AboutPage() {
               It does not govern or secure the network. The{" "}
               <a
                 href="https://veranacouncil.org"
-                rel="noopener"
+                target="_blank" rel="noopener"
                 className="underline underline-offset-4 decoration-1"
               >
                 Verana Council

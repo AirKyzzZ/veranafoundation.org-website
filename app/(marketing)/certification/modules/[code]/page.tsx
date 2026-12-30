@@ -90,7 +90,7 @@ export default async function ModulePage({ params }: { params: Promise<{ code: s
           Open material, CC BY-SA 4.0.{" "}
           <a
             href={`${CERT_REPO_URL}/blob/main/modules/${mod.code}/README.md`}
-            rel="noopener"
+            target="_blank" rel="noopener"
             className="text-purple hover:underline"
           >
             Source on GitHub ↗

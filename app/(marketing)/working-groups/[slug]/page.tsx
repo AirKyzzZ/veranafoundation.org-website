@@ -335,12 +335,12 @@ export default async function WorkingGroupPage({
                         </div>
                         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                           {gh && (
-                            <a href={gh} rel="noopener" className="text-purple hover:underline">
+                            <a href={gh} target="_blank" rel="noopener" className="text-purple hover:underline">
                               Published record on GitHub ↗
                             </a>
                           )}
                           {transcriptUrl && (
-                            <a href={transcriptUrl} rel="noopener" className="text-purple hover:underline">
+                            <a href={transcriptUrl} target="_blank" rel="noopener" className="text-purple hover:underline">
                               Transcript on GitHub ↗
                             </a>
                           )}

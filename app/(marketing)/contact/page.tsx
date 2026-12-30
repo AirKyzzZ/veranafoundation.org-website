@@ -43,7 +43,7 @@ export default function ContactPage() {
             <div className="ruled">
               <h2>GitHub</h2>
               <p>Open an issue or pull request on the open-source repos.</p>
-              <a href="https://github.com/verana-labs" rel="noopener">
+              <a href="https://github.com/verana-labs" target="_blank" rel="noopener">
                 github.com/verana-labs ↗
               </a>
             </div>

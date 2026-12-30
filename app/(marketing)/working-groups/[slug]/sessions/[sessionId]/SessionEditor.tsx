@@ -173,12 +173,12 @@ export default function SessionEditor({
         )}
         {badge && <span className={`badge ${badge.tone}`}>{badge.label}</span>}
         {publishedUrl && (
-          <a href={publishedUrl} rel="noopener" className="text-sm text-purple hover:underline">
+          <a href={publishedUrl} target="_blank" rel="noopener" className="text-sm text-purple hover:underline">
             Minutes on GitHub ↗
           </a>
         )}
         {transcript?.transcriptUrl && (
-          <a href={transcript.transcriptUrl} rel="noopener" className="text-sm text-purple hover:underline">
+          <a href={transcript.transcriptUrl} target="_blank" rel="noopener" className="text-sm text-purple hover:underline">
             Transcript on GitHub ↗
           </a>
         )}
@@ -351,7 +351,7 @@ export default function SessionEditor({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={22}
-            className="mt-3 w-full font-mono text-sm"
+            className="field mt-3 w-full font-mono text-sm"
             placeholder={"## Agenda\n\n## Discussion\n\n## Decisions\n\n## Action items"}
           />
         </>

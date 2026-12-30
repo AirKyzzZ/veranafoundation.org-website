@@ -166,7 +166,7 @@ export default async function WorkingGroupsPage({
                 No membership needed. Public repos, issue trackers and releases.
                 Apache 2.0, except the Verana Ledger, which is AGPL-3.0.
               </p>
-              <a href="https://github.com/verana-labs" rel="noopener">
+              <a href="https://github.com/verana-labs" target="_blank" rel="noopener">
                 github.com/verana-labs ↗
               </a>
             </div>
@@ -175,13 +175,13 @@ export default async function WorkingGroupsPage({
               <p>No membership needed. Both specs are public.</p>
               <a
                 href="https://verana-labs.github.io/verifiable-trust-spec/"
-                rel="noopener"
+                target="_blank" rel="noopener"
               >
                 Verifiable Trust ↗
               </a>
               <a
                 href="https://verana-labs.github.io/verifiable-trust-vpr-spec/"
-                rel="noopener"
+                target="_blank" rel="noopener"
               >
                 Verifiable Public Registry ↗
               </a>
@@ -200,7 +200,7 @@ export default async function WorkingGroupsPage({
             Building an app or agent on Verana? Start at{" "}
             <a
               href="https://verana.io"
-              rel="noopener"
+              target="_blank" rel="noopener"
               className="underline underline-offset-4"
             >
               verana.io
@@ -208,7 +208,7 @@ export default async function WorkingGroupsPage({
             and{" "}
             <a
               href="https://docs.verana.io"
-              rel="noopener"
+              target="_blank" rel="noopener"
               className="underline underline-offset-4"
             >
               docs.verana.io

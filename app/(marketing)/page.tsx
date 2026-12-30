@@ -170,7 +170,7 @@ export default async function HomePage() {
               <a
                 key={s.name}
                 href={s.href}
-                rel="noopener"
+                target="_blank" rel="noopener"
                 className="standard-card"
               >
                 <Engraving name={s.art} />
@@ -202,7 +202,7 @@ export default async function HomePage() {
               Four main projects.{" "}
               <a
                 href="https://github.com/verana-labs"
-                rel="noopener"
+                target="_blank" rel="noopener"
                 className="underline underline-offset-4"
               >
                 See them all on GitHub
@@ -214,7 +214,7 @@ export default async function HomePage() {
               <a
                 key={s.name}
                 href={`https://github.com/${s.repo}`}
-                rel="noopener"
+                target="_blank" rel="noopener"
                 className="software-row"
               >
                 <h3 className="display text-2xl">{s.name}</h3>
@@ -280,7 +280,7 @@ export default async function HomePage() {
                   <li key={c.login}>
                     <a
                       href={c.html_url}
-                      rel="noopener"
+                      target="_blank" rel="noopener"
                       title={c.login}
                       className="avatar-print"
                     >
@@ -313,7 +313,7 @@ export default async function HomePage() {
               The{" "}
               <a
                 href="https://veranacouncil.org"
-                rel="noopener"
+                target="_blank" rel="noopener"
                 className="underline underline-offset-4"
               >
                 Verana Council
@@ -336,7 +336,7 @@ export default async function HomePage() {
               <a
                 key={f.name}
                 href={f.href}
-                rel="noopener"
+                target="_blank" rel="noopener"
                 className="logo-wall-item"
                 title={f.name}
                 aria-label={f.name}
