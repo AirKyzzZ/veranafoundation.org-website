@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms",
   description:
-    "Terms of use for veranafoundation.org — the Verana Foundation's website, member accounts, membership application, and billing services.",
+    "Terms of use for veranafoundation.org: the Verana Foundation's website, member accounts, membership application, and billing services.",
 };
 
 export default function TermsPage() {
@@ -35,8 +35,8 @@ export default function TermsPage() {
         <h2>Relationship to the Membership Agreement</h2>
         <p>
           These terms govern your use of the website and its account features.{" "}
-          <strong>Membership itself</strong> — rights, obligations, fees,
-          working-group participation — is governed by the{" "}
+          <strong>Membership itself</strong> (rights, obligations, fees,
+          working-group participation) is governed by the{" "}
           <strong>Verana Foundation Membership Agreement</strong> you e-sign
           during application (including its Annexes and Code of Conduct). If
           these terms and the Membership Agreement conflict, the Membership
@@ -48,7 +48,7 @@ export default function TermsPage() {
           Accounts are keyed to a <strong>verified email address</strong>;
           sign-in is passwordless (Google, GitHub, or a one-time emailed code).
           You are responsible for the security of your email and sign-in
-          providers, and for the accuracy of the information you submit — in
+          providers, and for the accuracy of the information you submit, in
           particular the organization details, VAT number, and the
           authority-to-bind attestation made when signing on behalf of an
           organization. Organization managers are responsible for the access
