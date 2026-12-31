@@ -15,7 +15,7 @@ export default function TermsPage() {
           <h1 className="display text-4xl sm:text-5xl">Terms of Use</h1>
           <div className="accent-line mt-6" />
           <p className="text-sm text-muted mt-8">
-            <strong className="text-ink">Last updated.</strong> 2026-12-30
+            <strong className="text-ink">Last updated.</strong> 2026-12-31
           </p>
         </div>
       </section>
@@ -82,8 +82,10 @@ export default function TermsPage() {
         <p>
           Uploading an organization logo grants the Foundation a
           non-exclusive, revocable license to display it on
-          veranafoundation.org, subject to the display consent you give at
-          upload. You warrant you hold the rights to any logo you upload and
+          veranafoundation.org and, if you agree to it separately, on the
+          other websites run for the Verana project, such as verana.io and
+          veranacouncil.org. Both depend on the consent you give at upload,
+          which you can change at any time. You warrant you hold the rights to any logo you upload and
           that it contains nothing unlawful or misleading. The{" "}
           <a href="/members">member directory</a> is curated by the Foundation;
           you may request unlisting at any time.

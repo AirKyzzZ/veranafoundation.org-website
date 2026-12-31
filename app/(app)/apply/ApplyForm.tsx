@@ -238,6 +238,7 @@ export default function ApplyForm({
                     onPick={setHasLogo}
                     keptLogo={keptLogo}
                     consentDefault={draft?.logoDisplayConsent ?? false}
+                    veranaSitesConsentDefault={draft?.logoVeranaSitesConsent ?? false}
                   />
                 </>
               ) : (
@@ -278,6 +279,7 @@ export default function ApplyForm({
                 onPick={setHasLogo}
                 keptLogo={keptLogo}
                 consentDefault={draft?.logoDisplayConsent ?? false}
+                veranaSitesConsentDefault={draft?.logoVeranaSitesConsent ?? false}
               />
               <div className="form-field">
                 <label htmlFor="vatNumber">
@@ -504,11 +506,13 @@ function LogoField({
   onPick,
   keptLogo = false,
   consentDefault = false,
+  veranaSitesConsentDefault = false,
 }: {
   hasLogo: boolean;
   onPick: (has: boolean) => void;
   keptLogo?: boolean;
   consentDefault?: boolean;
+  veranaSitesConsentDefault?: boolean;
 }) {
   const [preview, setPreview] = useState<string | null>(
     keptLogo ? "/apply/draft-logo" : null,
@@ -559,15 +563,26 @@ function LogoField({
         </div>
       )}
       {hasLogo && (
-        <label className="flex items-start gap-2 text-sm">
-          <input
-            type="checkbox"
-            name="logoDisplayConsent"
-            defaultChecked={consentDefault}
-            className="mt-1"
-          />
-          <span>We may display this logo on veranafoundation.org.</span>
-        </label>
+        <div className="grid gap-2 mb-2">
+          <label className="flex items-start gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="logoDisplayConsent"
+              defaultChecked={consentDefault}
+              className="mt-1"
+            />
+            <span>We may display this logo on veranafoundation.org.</span>
+          </label>
+          <label className="flex items-start gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="logoVeranaSitesConsent"
+              defaultChecked={veranaSitesConsentDefault}
+              className="mt-1"
+            />
+            <span>We may display this logo on other Verana websites, such as verana.io and veranacouncil.org.</span>
+          </label>
+        </div>
       )}
     </>
   );

@@ -207,6 +207,7 @@ export default async function AccountPage({
                           : null
                       }
                       logoConsent={l.member.logoDisplayConsent}
+                      logoVeranaSitesConsent={l.member.logoVeranaSitesConsent}
                       agreementHref={
                         // Only managers (incl. the signer) may download the
                         // signed agreement — not representatives.

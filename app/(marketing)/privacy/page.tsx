@@ -15,7 +15,7 @@ export default function PrivacyPage() {
           <h1 className="display text-4xl sm:text-5xl">Privacy Policy</h1>
           <div className="accent-line mt-6" />
           <p className="text-sm text-muted mt-8">
-            <strong className="text-ink">Last updated.</strong> 2026-12-30
+            <strong className="text-ink">Last updated.</strong> 2026-12-31
           </p>
         </div>
       </section>
@@ -135,8 +135,10 @@ export default function PrivacyPage() {
           Foundation. Listing is curated by Foundation administrators, and an
           organization&rsquo;s logo appears only with the{" "}
           <strong>explicit consent</strong> given at upload (&ldquo;We may
-          display this logo on veranafoundation.org&rdquo;). You can withdraw at
-          any time: remove the logo from your membership card, or ask us to
+          display this logo on veranafoundation.org&rdquo;). A second, separate
+          consent covers showing the logo on other Verana websites, such as
+          verana.io and veranacouncil.org. You can withdraw either one at any
+          time: change it or remove the logo on your membership card, or ask us to
           unlist the membership entirely. <strong>Legal basis.</strong> Consent
           (Art. 6(1)(a)) and legitimate interest in presenting the
           Foundation&rsquo;s membership (Art. 6(1)(f)).
